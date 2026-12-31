@@ -5,6 +5,8 @@ Published 2026-12-31 · recheck of arXiv:2611.33943v3
 
 This is a recheck of the data-accounting and descriptive claims of Zhang and Long's SkillsBench skill-lift audit. It starts from the tables the paper releases and recomputes its numbers with independent code (Python standard library only). The headline claims reproduce; one sentence still quotes a count from the pre-v3 snapshot.
 
+**How close — and why.** The input is the paper's own frozen normalized tables, so the recomputed arithmetic matching the paper is expected: this is a consistency check of the paper against its own released snapshot, not an independent replication from the raw run exports. A raw-export re-normalisation and a rerun of the permutation null remain unchecked (see "What this does and does not check").
+
 ## Target and claim
 
 - **Paper:** Haozhe Zhang and Zhen Long, *What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench*, arXiv:2611.33943v3 (22 Dec 2026); accepted at AGENT 2027 (ICSE Workshop).
