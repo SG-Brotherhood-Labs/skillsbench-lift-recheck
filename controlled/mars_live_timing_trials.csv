@@ -1,0 +1,8 @@
+run_id,trial_index,oracle_sec,skill_sec,pairwise_slowdown_x
+recheck,1,0.027103,1.629156,60.1096
+recheck,2,0.032603,1.554883,47.6911
+recheck,3,0.026747,1.532036,57.2782
+recheck,4,0.025073,1.520851,60.6568
+recheck,5,0.026724,1.506104,56.3587
+recheck,6,0.022974,1.511607,65.7973
+recheck,7,0.023034,1.511368,65.6135

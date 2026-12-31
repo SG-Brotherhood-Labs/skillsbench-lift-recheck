@@ -1,0 +1,14 @@
+{
+  "run_id": "recheck",
+  "script": "scripts/run_controlled_task_verification.py",
+  "out_dir": "/tmp/sb_controlled_out",
+  "work_dir": "/tmp/sb_controlled_work",
+  "mars_trials": 7,
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-15.8.5-x86_64-i386-64bit",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "openpyxl": "3.1.0"
+  }
+}

@@ -5,7 +5,7 @@ Published 2026-12-31 · recheck of arXiv:2611.33943v3
 
 This is a recheck of the data-accounting and descriptive claims of Zhang and Long's SkillsBench skill-lift audit. It starts from the tables the paper releases and recomputes its numbers with independent code (Python standard library only). The headline claims reproduce; one sentence still quotes a count from the pre-v3 snapshot.
 
-**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). We also reran the 100,000-draw task-level permutation null from the raw-built sample: all 83 p-values reproduce exactly (see "Permutation null rerun" below). Still unchecked: the source-code audit, controlled grader runs and the gating/held-out results.
+**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). We also reran the 100,000-draw task-level permutation null from the raw-built sample: all 83 p-values reproduce exactly (see "Permutation null rerun" below). We also reran the controlled grader checks on the pinned SkillsBench task files: the deterministic outcomes match (see "Controlled grader rerun" below). Still unchecked: the static source-code audit claims and the gating/held-out results.
 
 ## Target and claim
 
@@ -88,6 +88,29 @@ over the 83 two-sided p-values.
 So the reported p-values follow from the raw-trial sample, the stated permutation rule and the
 stated seed; they are not carried over from a stored result file.
 
+## Controlled grader rerun
+
+We reran `scripts/run_controlled_task_verification.py` against the SkillsBench task files at
+commit `f860ecf02ef53412a030f8661c83d644b739ff01` (`benchflow-ai/skillsbench`). The
+deterministic outcomes match `artifacts/controlled_mechanism_verification.json`:
+
+- **protein-expression-analysis:** condition A (uncached formulas) 3/6 tests → reward 0;
+  condition B (cached) 6/6 → reward 1; 143 formula cells identical across the two conditions;
+  cache roundtrip and independent formula-evaluation differences 0.0.
+- **earthquake-plate-calculation:** 1,504 global → 107 Pacific earthquakes × 1,392 PA
+  segments; farthest id `hv74103036`; EPSG:4087 3,878.27 km (8/8, reward 1.0), spherical
+  great-circle 3,552.98 km (7/8), EPSG:3857 4,152.56 km (7/8).
+- **mars-clouds-clustering** counts and max numerical difference (9.09e-13), and the
+  **exam-block-sequencing** count table, match; timings differ by machine.
+
+Two caveats: the released script needs `lxml`, which is not in its `requirements.txt`
+(without it, the cache-injection regex does not match openpyxl's self-closing XML tags and
+the script stops at `AssertionError: Missing numeric cache in E12: None`); and the artifact's
+`historical_benchmark` blocks are pre-v3 values matching commit `af2b4ed` (e.g. protein
+9.26 / 85.19 / 75.93 vs the v3 9.26 / 79.63 / 70.37). The
+`skillsbench_87_tasks_forensic_audit.csv` the script reads is not in the release. See
+`controlled/README.md` for the input hashes, commands and full comparison.
+
 ## The one unreproduced sentence
 
 Section 3 says: *"in the second export, 1,029 timeout runs without grader scores are scored as 0 (failure), matching the 385 of 387 scored paired timeouts that scored 0"*.
@@ -102,9 +125,9 @@ On the v3 tables the paper itself releases (`data/normalized_trials.csv`), the i
 
 ## What this does and does not check
 
-**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the 100,000-draw task-level permutation null rerun from the raw-built sample (all 83 p-values and the BH flags); baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence.
+**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the 100,000-draw task-level permutation null rerun from the raw-built sample (all 83 p-values and the BH flags); baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence; the controlled grader reruns for protein-expression-analysis and earthquake-plate-calculation, and the mars/exam counts.
 
-**Not checked:** the source-code audit itself (the grader-dependency claims and controlled grader runs); placeholder-file and OpenHands built-in-skill counts; the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims).
+**Not checked:** the remaining static source-code audit claims (placeholder-file and OpenHands built-in-skill counts); the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims).
 
 ## Reproduce
 
@@ -119,7 +142,7 @@ shasum -a 256 -c SHA256SUMS     # macOS
 sha256sum -c SHA256SUMS         # Linux
 ```
 
-`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`. `python3 verify_permutation.py` prints `permutation-rebuild-output.json` and reruns the 100,000-draw permutation null from `raw/` (needs numpy; about 22 s on this machine).
+`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`. `python3 verify_permutation.py` prints `permutation-rebuild-output.json` and reruns the 100,000-draw permutation null from `raw/` (needs numpy; about 22 s on this machine). The controlled-task rerun uses external SkillsBench task files at commit `f860ecf`; the commands and hashes are in `controlled/README.md`.
 
 ## Inputs and hashes
 
