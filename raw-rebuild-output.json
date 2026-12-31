@@ -1,0 +1,38 @@
+{
+  "raw_inputs": {
+    "paper_v1_manifest_trials": 2830,
+    "selected_trials_rows": 6590,
+    "raw/paper_v1_manifest.json": "a15d94ecdcfa63c6079cfd59f83228ec292213abb321b9ab4b25d9a0e7692808",
+    "raw/selected_trials.csv": "ff3a879270d01d74a14d2fcbe021557b6639d5dd8f1f5b5d0edd7aaf783442ef",
+    "dataset": "benchflow/skillsbench-leaderboard",
+    "dataset_revision": "f104580363a9642563593c475620196ecd36687d",
+    "paths": {
+      "raw/paper_v1_manifest.json": "analysis/paper_v1_xiangyi_completed_archive/manifest.json",
+      "raw/selected_trials.csv": "analysis/pr8_pr2_pr3_selected/selected_trials.csv"
+    }
+  },
+  "rebuild": {
+    "raw_rows": 9420,
+    "excluded_task_not_in_repo": 77,
+    "excluded_unpaired_mode_in_cell": 574,
+    "included_trials": 8769,
+    "paired_cells": 1531,
+    "cells_by_version": {
+      "v1.0": 471,
+      "v1.1": 1060
+    },
+    "tasks_with_cells": 83,
+    "mean_no_skill_pct": 26.4778,
+    "mean_with_skill_pct": 44.0708,
+    "mean_lift_pp": 17.593,
+    "three_task_cells": 66,
+    "three_task_lift_pp": 68.4343,
+    "max_abs_delta_diff_vs_paired_cells_pp": 3.333333334865074e-05
+  },
+  "matches_released_tables": {
+    "cell_ids": true,
+    "trial_counts_per_cell": true,
+    "cell_means_within_1e-12": true,
+    "delta_within_1e-4_pp": true
+  }
+}

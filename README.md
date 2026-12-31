@@ -5,7 +5,7 @@ Published 2026-12-31 · recheck of arXiv:2611.33943v3
 
 This is a recheck of the data-accounting and descriptive claims of Zhang and Long's SkillsBench skill-lift audit. It starts from the tables the paper releases and recomputes its numbers with independent code (Python standard library only). The headline claims reproduce; one sentence still quotes a count from the pre-v3 snapshot.
 
-**How close — and why.** The input is the paper's own frozen normalized tables, so the recomputed arithmetic matching the paper is expected: this is a consistency check of the paper against its own released snapshot, not an independent replication from the raw run exports. A raw-export re-normalisation and a rerun of the permutation null remain unchecked (see "What this does and does not check").
+**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). Still unchecked: a rerun of the permutation null, the source-code audit, controlled grader runs and the gating/held-out results.
 
 ## Target and claim
 
@@ -41,6 +41,32 @@ This is a recheck of the data-accounting and descriptive claims of Zhang and Lon
 
 The first-export / second-export comparison also reproduces: mean lift 22.0 vs 15.6 pp, no-skill baseline 26.7% vs 26.4%, all-pass no-skill cells 13.6% vs 13.8%, loss cells 10.0% vs 15.0%.
 
+## Raw-export rebuild
+
+The two raw exports the paper names were located in the public Hugging Face dataset
+`benchflow/skillsbench-leaderboard` at revision `f104580363a9642563593c475620196ecd36687d` (Apache-2.0).
+
+| Raw file | Dataset path | SHA-256 |
+|---|---|---|
+| `raw/paper_v1_manifest.json` | `analysis/paper_v1_xiangyi_completed_archive/manifest.json` | `a15d94ecdcfa63c6079cfd59f83228ec292213abb321b9ab4b25d9a0e7692808` |
+| `raw/selected_trials.csv` | `analysis/pr8_pr2_pr3_selected/selected_trials.csv` | `ff3a879270d01d74a14d2fcbe021557b6639d5dd8f1f5b5d0edd7aaf783442ef` |
+
+Both hashes equal the values recorded in the paper's source manifest, and the byte sizes match
+(1,773,606 and 3,264,310 bytes). `verify_from_raw.py` reads only the raw run fields and the
+87-task roster, rebuilds the sample, and only then compares it with the released normalized tables:
+
+- 2,830 + 6,590 raw rows; 77 task-not-in-roster rows removed → 9,343; cells with only one
+  condition present (574 rows) removed → **8,769 included trials**, **1,531 cells**
+  (471 / 1,060), **83 tasks**.
+- Per-cell trial counts and means match `data/paired_cells.csv` (means within 1e-12; Δ within
+  3.3e-5 pp, the 4-decimal rounding of `delta_pp`).
+- Rebuilt means: no skill 26.4778%, with skill 44.0708%, mean lift 17.5930 pp; three-task cells
+  66, lift 68.4343 pp (68.4344 from the rounded `delta_pp`).
+
+So the sample is not an artifact of the authors' normalized table: it follows from the raw
+exports under the stated inclusion rule (both conditions present in a cell, task in the 87-task
+roster). Not rebuilt: the p-values (permutation null) and the source-code audit claims.
+
 ## The one unreproduced sentence
 
 Section 3 says: *"in the second export, 1,029 timeout runs without grader scores are scored as 0 (failure), matching the 385 of 387 scored paired timeouts that scored 0"*.
@@ -55,9 +81,9 @@ On the v3 tables the paper itself releases (`data/normalized_trials.csv`), the i
 
 ## What this does and does not check
 
-**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the three-task arithmetic; the BH flags from the stored p-values; baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence.
+**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the BH flags from the stored p-values; baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence.
 
-**Not checked:** the 100,000-draw permutation null (only the BH step on the stored p-values was verified); the source-code audit itself (the grader-dependency claims and controlled grader runs); placeholder-file and OpenHands built-in-skill counts; the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims); the raw exports before normalization — the frozen snapshot tables are the input.
+**Not checked:** the 100,000-draw permutation null (only the BH step on the stored p-values was verified); the source-code audit itself (the grader-dependency claims and controlled grader runs); placeholder-file and OpenHands built-in-skill counts; the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims).
 
 ## Reproduce
 
@@ -65,11 +91,12 @@ Requirements: Python 3 (standard library only; no network, no model weights, no 
 
 ```bash
 python3 verify.py
+python3 verify_from_raw.py
 shasum -a 256 -c SHA256SUMS     # macOS
 sha256sum -c SHA256SUMS         # Linux
 ```
 
-`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too.
+`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`.
 
 ## Inputs and hashes
 
@@ -88,7 +115,14 @@ From the same repository at commit `af2b4ed`, used only for the sentence above:
 |---|---|
 | `data/pre_v3_normalized_trials.csv` | `5cf36d4be0bac79d81a51becfa7e1cf4b13d371149f648c08d5a15cfeaf6d55f` |
 
-Source: [arXiv:2611.33943v3](https://arxiv.org/abs/2611.33943v3) · [data repository](https://github.com/rrrrr4788/skillsbench-lift-reanalysis).
+Raw exports (Apache-2.0), from `benchflow/skillsbench-leaderboard` at revision `f104580363a9642563593c475620196ecd36687d`:
+
+| File | SHA-256 |
+|---|---|
+| `raw/paper_v1_manifest.json` | `a15d94ecdcfa63c6079cfd59f83228ec292213abb321b9ab4b25d9a0e7692808` |
+| `raw/selected_trials.csv` | `ff3a879270d01d74a14d2fcbe021557b6639d5dd8f1f5b5d0edd7aaf783442ef` |
+
+Source: [arXiv:2611.33943v3](https://arxiv.org/abs/2611.33943v3) · [data repository](https://github.com/rrrrr4788/skillsbench-lift-reanalysis) · [leaderboard dataset](https://huggingface.co/datasets/benchflow/skillsbench-leaderboard).
 
 ## License
 
