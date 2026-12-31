@@ -5,7 +5,7 @@ Published 2026-12-31 · recheck of arXiv:2611.33943v3
 
 This is a recheck of the data-accounting and descriptive claims of Zhang and Long's SkillsBench skill-lift audit. It starts from the tables the paper releases and recomputes its numbers with independent code (Python standard library only). The headline claims reproduce; one sentence still quotes a count from the pre-v3 snapshot.
 
-**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). Still unchecked: a rerun of the permutation null, the source-code audit, controlled grader runs and the gating/held-out results.
+**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). We also reran the 100,000-draw task-level permutation null from the raw-built sample: all 83 p-values reproduce exactly (see "Permutation null rerun" below). Still unchecked: the source-code audit, controlled grader runs and the gating/held-out results.
 
 ## Target and claim
 
@@ -65,7 +65,28 @@ Both hashes equal the values recorded in the paper's source manifest, and the by
 
 So the sample is not an artifact of the authors' normalized table: it follows from the raw
 exports under the stated inclusion rule (both conditions present in a cell, task in the 87-task
-roster). Not rebuilt: the p-values (permutation null) and the source-code audit claims.
+roster). The p-values are rebuilt from these trials in the next section.
+
+## Permutation null rerun
+
+`verify_permutation.py` (numpy) reruns the task-level within-cell label permutation test from
+the raw-built sample: B = 100,000, seed 20261114, 83 tasks; the null pool for each cell is its
+with-skill and no-skill trial rewards, one permutation assigns k rewards (k = the no-skill count)
+to no-skill and the rest to with-skill, recomputes the per-cell difference, averages by task, and
+p = (1 + number of draws at least as extreme) / (B + 1). Benjamini-Hochberg at 0.10 is applied
+over the 83 two-sided p-values.
+
+- All 83 two-sided p-values reproduce exactly (max absolute difference 0.0), as do the lower
+  and upper one-sided p-values; task lift and cell counts match exactly.
+- The BH flags match the released column: **30 significant two-sided tasks, all positive, 0
+  negative**. The smallest two-sided p is 0.0000099999 (= 1/100001, the floor of this run).
+- As a second check, the authors' own reanalysis script run with 100000 permutations on its
+  released inputs also reproduced `task_tests.csv` byte-identically (SHA-256 `be8fac3c…`); its
+  `tasks.json` differed only in the `environment` and `seconds` fields (Python 3.11.15 /
+  numpy 2.4.6 on macOS here against Python 3.10.8 / numpy 1.24.3 on Windows in the release).
+
+So the reported p-values follow from the raw-trial sample, the stated permutation rule and the
+stated seed; they are not carried over from a stored result file.
 
 ## The one unreproduced sentence
 
@@ -81,22 +102,24 @@ On the v3 tables the paper itself releases (`data/normalized_trials.csv`), the i
 
 ## What this does and does not check
 
-**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the BH flags from the stored p-values; baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence.
+**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the 100,000-draw task-level permutation null rerun from the raw-built sample (all 83 p-values and the BH flags); baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence.
 
-**Not checked:** the 100,000-draw permutation null (only the BH step on the stored p-values was verified); the source-code audit itself (the grader-dependency claims and controlled grader runs); placeholder-file and OpenHands built-in-skill counts; the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims).
+**Not checked:** the source-code audit itself (the grader-dependency claims and controlled grader runs); placeholder-file and OpenHands built-in-skill counts; the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims).
 
 ## Reproduce
 
-Requirements: Python 3 (standard library only; no network, no model weights, no third-party packages).
+Requirements: Python 3. `verify.py` and `verify_from_raw.py` use the standard library only; `verify_permutation.py` additionally needs numpy (tested with 2.4.6). No network, no model weights.
 
 ```bash
+python3 -m pip install -r requirements.txt   # numpy, for verify_permutation.py only
 python3 verify.py
 python3 verify_from_raw.py
+python3 verify_permutation.py
 shasum -a 256 -c SHA256SUMS     # macOS
 sha256sum -c SHA256SUMS         # Linux
 ```
 
-`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`.
+`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`. `python3 verify_permutation.py` prints `permutation-rebuild-output.json` and reruns the 100,000-draw permutation null from `raw/` (needs numpy; about 22 s on this machine).
 
 ## Inputs and hashes
 

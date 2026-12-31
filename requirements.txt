@@ -1,1 +1,3 @@
-# Python 3 standard library only. No third-party packages are required.
+# verify.py and verify_from_raw.py: Python 3 standard library only.
+# verify_permutation.py additionally requires numpy (tested with 2.4.6).
+numpy>=1.24

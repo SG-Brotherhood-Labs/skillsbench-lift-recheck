@@ -1,0 +1,19 @@
+{
+  "method": "within-cell label permutation; task lift = mean of per-cell differences",
+  "permutations": 100000,
+  "seed": 20261114,
+  "tasks": 83,
+  "p_value_definition": "(1 + number of permutations at least as extreme) / (B + 1)",
+  "significant_two_sided_fdr10": 30,
+  "significant_two_sided_fdr10_positive": 30,
+  "significant_two_sided_fdr10_negative": 0,
+  "min_p_two_sided": 9.99990000099999e-06,
+  "comparison_with_released_task_tests": {
+    "max_abs_p_diff_two_sided": 0.0,
+    "max_abs_p_diff_lower": 0.0,
+    "max_abs_p_diff_upper": 0.0,
+    "max_abs_lift_pp_diff": 0.0,
+    "max_abs_cells_diff": 0,
+    "two_sided_flags_equal": true
+  }
+}
