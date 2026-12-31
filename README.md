@@ -1,0 +1,93 @@
+# Recheck: What Does Skill Lift Actually Measure? (SkillsBench reanalysis)
+
+**SG Brotherhood Labs — public verification note**  
+Published 2026-12-31 · recheck of arXiv:2611.33943v3
+
+This is a recheck of the data-accounting and descriptive claims of Zhang and Long's SkillsBench skill-lift audit. It starts from the tables the paper releases and recomputes its numbers with independent code (Python standard library only). The headline claims reproduce; one sentence still quotes a count from the pre-v3 snapshot.
+
+## Target and claim
+
+- **Paper:** Haozhe Zhang and Zhen Long, *What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench*, arXiv:2611.33943v3 (22 Dec 2026); accepted at AGENT 2027 (ICSE Workshop).
+- **Data and code:** `rrrrr4788/skillsbench-lift-reanalysis` at commit `f031f04ed50d089d99473d6ead0d1c6fa19157ec` (MIT).
+- **Claim set rechecked:** the paper's abstract and Table 2 / Section 3 numbers — 8,769 paired trials, 1,531 paired cells, 83 tasks; the three instruction–evaluation-gap tasks at 68.4 pp accounting for 17% of summed lift; 30 tasks significantly positive at 10% FDR and none negative; 60% of cells with zero no-skill baseline.
+
+## Result
+
+| Check | Paper | Recheck | Verdict |
+|---|---:|---:|---|
+| Raw rows; included paired trials | 9,420; 8,769 | 9,420; 8,769 | confirmed |
+| Excluded rows: unpaired mode / task not in repo | 574 / 77 | 574 / 77 | confirmed |
+| Paired cells (first / second export) | 1,531 (471 / 1,060) | 1,531 (471 / 1,060) | confirmed |
+| Paired configurations (first / second) | 28 (7 / 21) | 28 (7 / 21) | confirmed |
+| Tasks with paired cells / repository tasks | 83 / 87 | 83 / 87 | confirmed |
+| Cells with three runs under both conditions | 1,272 | 1,272 | confirmed |
+| Cells with one run on at least one side | 83 | 83 | confirmed |
+| Mean score, no skill / with skill | 26.48% / 44.07% | 26.4778% / 44.0708% | confirmed |
+| Cell sign counts Δ>0 / Δ=0 / Δ<0 | 598 / 727 / 206 | 598 / 727 / 206 | confirmed |
+| Included runs scoring exactly 0 / 1 / partial | 5,474 / 2,914 / 381 | 5,474 / 2,914 / 381 | confirmed |
+| Unscored timeouts in repo / in paired cells | 1,029 / 1,013 | 1,029 / 1,013 | confirmed |
+| Second-export timeout rates, with / without | 23.6% / 24.1% | 23.6143% / 24.1216% | confirmed |
+| Three-task cells, share of all cells | 66 (4%) | 66 (4.3109%) | confirmed |
+| Three-task mean no skill / with skill / lift | 4.5 / 73.0 / 68.4 pp | 4.5455 / 72.9798 / 68.4344 pp | confirmed |
+| Three-task share of summed lift | 17% | 16.7689% | confirmed |
+| Mean lift, all cells → excluding the three | 17.6 → 15.3 pp | 17.5930 → 15.3025 pp | confirmed |
+| Significantly positive tasks at 10% FDR | 30 | 30 | confirmed |
+| Significantly negative tasks at 10% FDR | 0 | 0 | confirmed |
+| Cells with zero no-skill baseline | 60% | 921 / 1,531 = 60.1568% | confirmed |
+| Loss cells / cells with positive baseline | 206 / 610 = 34% | 206 / 610 = 33.7705% | confirmed |
+| "385 of 387 scored paired timeouts scored 0" | 385 / 387 | **419 / 421** on v3 tables | **not reproduced — see below** |
+
+The first-export / second-export comparison also reproduces: mean lift 22.0 vs 15.6 pp, no-skill baseline 26.7% vs 26.4%, all-pass no-skill cells 13.6% vs 13.8%, loss cells 10.0% vs 15.0%.
+
+## The one unreproduced sentence
+
+Section 3 says: *"in the second export, 1,029 timeout runs without grader scores are scored as 0 (failure), matching the 385 of 387 scored paired timeouts that scored 0"*.
+
+On the v3 tables the paper itself releases (`data/normalized_trials.csv`), the included timeout trials that have a finite raw score are **421**, of which **419** score 0 (99.5%). The exact pair 385 / 387 occurs in the **previous snapshot** (commit `af2b4ed`: 7,554 included trials, 387 timeout trials with a score, 385 of them 0). The sentence therefore appears to carry a pre-v3 count into the v3 text. The substantive statement — scored timeouts almost always score 0 — holds in both snapshots (99.5% here). We found no definition in the released v3 columns under which "scored paired timeouts" gives 387.
+
+## Checks that go beyond the headline numbers
+
+- `task_tests.csv` `lift_pp` equals the mean cell Δ recomputed from `paired_cells.csv` for all 83 tasks (maximum difference 1.3e-5 pp, CSV rounding).
+- The released `sig_two_sided_fdr10` column equals a Benjamini-Hochberg calculation at q = 0.10 on the released two-sided p-values for all 83 tasks.
+- The sample arithmetic is cross-checked two ways: included normalized rows = 8,769 = the sum of `n_total_trials` over the 1,531 paired cells; and the 1,029 / 1,013 unscored-timeout counts come from the trial flags.
+
+## What this does and does not check
+
+**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the three-task arithmetic; the BH flags from the stored p-values; baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence.
+
+**Not checked:** the 100,000-draw permutation null (only the BH step on the stored p-values was verified); the source-code audit itself (the grader-dependency claims and controlled grader runs); placeholder-file and OpenHands built-in-skill counts; the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims); the raw exports before normalization — the frozen snapshot tables are the input.
+
+## Reproduce
+
+Requirements: Python 3 (standard library only; no network, no model weights, no third-party packages).
+
+```bash
+python3 verify.py
+shasum -a 256 -c SHA256SUMS     # macOS
+sha256sum -c SHA256SUMS         # Linux
+```
+
+`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too.
+
+## Inputs and hashes
+
+From `rrrrr4788/skillsbench-lift-reanalysis` at commit `f031f04ed50d089d99473d6ead0d1c6fa19157ec`:
+
+| File | SHA-256 |
+|---|---|
+| `data/normalized_trials.csv` | `a59e586ed0676c19f71bbe8b1470105d4329d54f6a3d5cd35e15f5a630fe7e1f` |
+| `data/paired_cells.csv` | `37e5aa4ffee78fe003ec9dcbc21c26ce9b296ed87d83bba166f680e674fe5fb5` |
+| `data/task_tests.csv` | `be8fac3c2c990bb5764be42769a575573613af2a886aa4fde834c29e84247fd6` |
+| `data/task_partition_87.csv` | `41ec94a4214fd2de04ca83f5429027dae3b95ebf43b0fc3a99c0d1259f3a6a31` |
+
+From the same repository at commit `af2b4ed`, used only for the sentence above:
+
+| File | SHA-256 |
+|---|---|
+| `data/pre_v3_normalized_trials.csv` | `5cf36d4be0bac79d81a51becfa7e1cf4b13d371149f648c08d5a15cfeaf6d55f` |
+
+Source: [arXiv:2611.33943v3](https://arxiv.org/abs/2611.33943v3) · [data repository](https://github.com/rrrrr4788/skillsbench-lift-reanalysis).
+
+## License
+
+The text is released under CC BY 4.0. The code is released under the MIT License. The copied data tables remain under the authors' MIT license and upstream SkillsBench terms; see `LICENSE.md`, `UPSTREAM_LICENSE`.
