@@ -1,0 +1,1546 @@
+{
+ "part": "split",
+ "n_cells": 1531,
+ "n": 60,
+ "seeds": {
+  "null": 20261112,
+  "split": 20261113,
+  "tasks": 20261114,
+  "bootstrap": 42
+ },
+ "environment": {
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "platform": "macOS-15.8.5-x86_64-i386-64bit"
+ },
+ "inputs_sha256": {
+  "normalized_trials": "a59e586ed0676c19f71bbe8b1470105d4329d54f6a3d5cd35e15f5a630fe7e1f",
+  "paired_cells": "37e5aa4ffee78fe003ec9dcbc21c26ce9b296ed87d83bba166f680e674fe5fb5",
+  "cell_features": "63d687e4af8590122eec0c800a5a6f1ee1f1c43f806fecca849fff820f8ac42c",
+  "task_partition": "41ec94a4214fd2de04ca83f5429027dae3b95ebf43b0fc3a99c0d1259f3a6a31",
+  "method_config": "e7c77a830181094f8ab05858db4b5234034c0fed12d99947e38152c87df72295",
+  "model_code": "938352dcbd9627cb890c83c700df4cfe58c101281d60ffc8ecba369408c87e18"
+ },
+ "thresholds_from_method_config": {
+  "level_cutoff_p0_mid_split": 0.3,
+  "level_cutoff_p0_threshold": 0.8,
+  "max_gain_tau_gain": 0.02,
+  "max_gain_tau_risk": 1.0,
+  "risk_averse_tau_gain": 0.0,
+  "risk_averse_tau_risk": 0.25,
+  "sensitivity_sweep_balanced_tau_risk": 0.25,
+  "sensitivity_sweep_conservative_tau_risk": 0.15,
+  "sensitivity_sweep_gain_priority_tau_risk": 0.5,
+  "static_hygiene_max_ratio": 25.0,
+  "zero_prior_static_tau_gain": 0.04
+ },
+ "fast_fitter_check": {
+  "auc_full": 0.8844110642974904,
+  "auc_prior": 0.8690309580509251
+ },
+ "eligibility": {
+  "rule": "at least two trials in each condition, so that one can be held out",
+  "eligible_cells": 1448,
+  "excluded_cells": 83
+ },
+ "all_trials_replay_as_in_paper": {
+  "always_without": -17.239053867403314,
+  "level_cutoff_080": 2.5767034990791897,
+  "oracle_best_of_two": 5.537799263351749,
+  "skillgate_maxgain": 2.758218232044199,
+  "skillgate_riskaverse": 1.7413789134438302,
+  "prior_only_rf": 0.42754373848987065
+ },
+ "all_trials_auc": {
+  "trivial_wo_gt0": 0.8397435897435898,
+  "trivial_wo_value": 0.8391085737179488,
+  "full_cellcv": 0.8768790064102564,
+  "wo>0_only_full_cellcv": 0.6158875,
+  "prior_cellcv": 0.8585857371794872,
+  "wo>0_only_prior_cellcv": 0.5587875,
+  "wo>0_only_trivial_wo_value": 0.49801875
+ },
+ "all_trials_sign_counts": {
+  "neg": 200,
+  "pos": 566
+ },
+ "leakage_checks": {
+  "decision_and_heldout_trial_ids_disjoint": true,
+  "decision_feature_recomputed_from_ids_matches": true,
+  "refit_is_deterministic": true
+ },
+ "forest_policies_over_splits": {
+  "decision_auc.full_cellcv": {
+   "mean": 0.8907432603749158,
+   "sd": 0.0064146787470883105,
+   "mc_se_of_mean": 0.0008281314652914562,
+   "p2.5": 0.8787748741302238,
+   "p97.5": 0.9007780310206934,
+   "min": 0.8634080370942814,
+   "max": 0.9041731066460588,
+   "n": 60
+  },
+  "decision_auc.prior_cellcv": {
+   "mean": 0.8715353738618375,
+   "sd": 0.006435000764999476,
+   "mc_se_of_mean": 0.0008307550265224986,
+   "p2.5": 0.8587271225696206,
+   "p97.5": 0.8843553467836489,
+   "min": 0.857318563979742,
+   "max": 0.8886960013226577,
+   "n": 60
+  },
+  "decision_auc.trivial_woA_gt0": {
+   "mean": 0.856341805208604,
+   "sd": 0.002768000097689339,
+   "mc_se_of_mean": 0.0003573472760217104,
+   "p2.5": 0.8513004658385093,
+   "p97.5": 0.8619670450875697,
+   "min": 0.8503480278422274,
+   "max": 0.8635652853792025,
+   "n": 60
+  },
+  "decision_auc.trivial_woA_value": {
+   "mean": 0.8596673590394898,
+   "sd": 0.00509746665923511,
+   "mc_se_of_mean": 0.000658080115968838,
+   "p2.5": 0.8514786185403144,
+   "p97.5": 0.8696152258969104,
+   "min": 0.8491287491479209,
+   "max": 0.8734542056247716,
+   "n": 60
+  },
+  "decision_trial_replay_gain.always_without": {
+   "mean": -17.184532113259667,
+   "sd": 0.4983793285949423,
+   "mc_se_of_mean": 0.06434049465807484,
+   "p2.5": -18.012625172651934,
+   "p97.5": -16.305976346685085,
+   "min": -18.619820441988953,
+   "max": -16.062189226519337,
+   "n": 60
+  },
+  "decision_trial_replay_gain.level_cutoff_080": {
+   "mean": 3.9198227440147333,
+   "sd": 0.24873514477070785,
+   "mc_se_of_mean": 0.03211156911044808,
+   "p2.5": 3.384126381215469,
+   "p97.5": 4.312556975138121,
+   "min": 3.226657458563535,
+   "max": 4.503867403314916,
+   "n": 60
+  },
+  "decision_trial_replay_gain.oracle_best_of_two": {
+   "mean": 6.294263927255986,
+   "sd": 0.32694428063093617,
+   "mc_se_of_mean": 0.042208325134045994,
+   "p2.5": 5.584261049723757,
+   "p97.5": 6.941324240331491,
+   "min": 5.4292817679558,
+   "max": 7.069578729281768,
+   "n": 60
+  },
+  "decision_trial_replay_gain.prior_only_rf": {
+   "mean": 2.9132901703499083,
+   "sd": 0.4211120700720674,
+   "mc_se_of_mean": 0.05436533447586826,
+   "p2.5": 2.267890193370166,
+   "p97.5": 3.5552624309392264,
+   "min": 2.0097030386740333,
+   "max": 4.414502762430939,
+   "n": 60
+  },
+  "decision_trial_replay_gain.skillgate_maxgain": {
+   "mean": 4.17734576427256,
+   "sd": 0.3496463322747625,
+   "mc_se_of_mean": 0.04513914739875533,
+   "p2.5": 3.5419000345303866,
+   "p97.5": 4.8465305593922645,
+   "min": 3.3178522099447516,
+   "max": 4.947272099447514,
+   "n": 60
+  },
+  "decision_trial_replay_gain.skillgate_riskaverse": {
+   "mean": 3.5807395257826884,
+   "sd": 0.32964759572058344,
+   "mc_se_of_mean": 0.04255732161143783,
+   "p2.5": 3.0432009668508284,
+   "p97.5": 4.247310946132596,
+   "min": 2.9831837016574587,
+   "max": 4.595096685082874,
+   "n": 60
+  },
+  "heldout_auc.full_cellcv": {
+   "mean": 0.7101066414449433,
+   "sd": 0.016973258824340854,
+   "mc_se_of_mean": 0.002191238291918007,
+   "p2.5": 0.6746545107759515,
+   "p97.5": 0.741774076178481,
+   "min": 0.6687682159840467,
+   "max": 0.7515273894584239,
+   "n": 60
+  },
+  "heldout_auc.prior_cellcv": {
+   "mean": 0.702232135139602,
+   "sd": 0.016594079347926883,
+   "mc_se_of_mean": 0.0021422864320055084,
+   "p2.5": 0.6631800356469265,
+   "p97.5": 0.7315493376164123,
+   "min": 0.6604986980194113,
+   "max": 0.7410763416477703,
+   "n": 60
+  },
+  "heldout_auc.trivial_woA_gt0": {
+   "mean": 0.6854245139331064,
+   "sd": 0.01486037969462966,
+   "mc_se_of_mean": 0.0019184667691873175,
+   "p2.5": 0.6518154169184065,
+   "p97.5": 0.7147475062807739,
+   "min": 0.649447430439166,
+   "max": 0.7264671201814059,
+   "n": 60
+  },
+  "heldout_auc.trivial_woA_value": {
+   "mean": 0.6771310638822314,
+   "sd": 0.014741594751883436,
+   "mc_se_of_mean": 0.0019031316990194402,
+   "p2.5": 0.6442876170530293,
+   "p97.5": 0.7051029625710915,
+   "min": 0.6366852949862559,
+   "max": 0.71491761148904,
+   "n": 60
+  },
+  "heldout_auc_woA>0.full_cellcv": {
+   "mean": 0.5874489045440314,
+   "sd": 0.02298230582592499,
+   "mc_se_of_mean": 0.0029670029240417726,
+   "p2.5": 0.5446228372207262,
+   "p97.5": 0.6268992985679228,
+   "min": 0.5315686274509803,
+   "max": 0.6327401107698769,
+   "n": 60
+  },
+  "heldout_auc_woA>0.prior_cellcv": {
+   "mean": 0.5703684294138303,
+   "sd": 0.027484561508157503,
+   "mc_se_of_mean": 0.0035482416332969138,
+   "p2.5": 0.5238911014854204,
+   "p97.5": 0.6204956098832829,
+   "min": 0.509732863946987,
+   "max": 0.6238176339578148,
+   "n": 60
+  },
+  "heldout_auc_woA>0.trivial_woA_gt0": {
+   "mean": 0.5,
+   "sd": 0.0,
+   "mc_se_of_mean": 0.0,
+   "p2.5": 0.5,
+   "p97.5": 0.5,
+   "min": 0.5,
+   "max": 0.5,
+   "n": 60
+  },
+  "heldout_auc_woA>0.trivial_woA_value": {
+   "mean": 0.4653158510648689,
+   "sd": 0.020948404271233154,
+   "mc_se_of_mean": 0.002704427362403544,
+   "p2.5": 0.4306697429956665,
+   "p97.5": 0.5076802640867607,
+   "min": 0.4148041574678143,
+   "max": 0.5147780665144237,
+   "n": 60
+  },
+  "heldout_gain.always_without": {
+   "mean": -17.31990216390424,
+   "sd": 0.9075452856427126,
+   "mc_se_of_mean": 0.1171635925741093,
+   "p2.5": -18.91965124309392,
+   "p97.5": -15.623625690607735,
+   "min": -19.077624309392267,
+   "max": -14.520303867403314,
+   "n": 60
+  },
+  "heldout_gain.level_cutoff_080": {
+   "mean": -0.09853706261510128,
+   "sd": 0.40030163277025516,
+   "mc_se_of_mean": 0.051678718572627846,
+   "p2.5": -0.8063138812154695,
+   "p97.5": 0.5204540745856353,
+   "min": -0.9857044198895027,
+   "max": 0.6366712707182322,
+   "n": 60
+  },
+  "heldout_gain.oracle_best_of_two": {
+   "mean": -1.7547640423572743,
+   "sd": 0.7711371135990915,
+   "mc_se_of_mean": 0.09955337328705795,
+   "p2.5": -3.02046270718232,
+   "p97.5": -0.11956664364640987,
+   "min": -3.200552486187845,
+   "max": 0.3042127071823204,
+   "n": 60
+  },
+  "heldout_gain.prior_only_rf": {
+   "mean": -1.4293439226519338,
+   "sd": 0.8360269330545413,
+   "mc_se_of_mean": 0.10793061295670338,
+   "p2.5": -3.045366022099447,
+   "p97.5": 0.05999654696132586,
+   "min": -3.1995165745856355,
+   "max": 0.1399861878453038,
+   "n": 60
+  },
+  "heldout_gain.skillgate_maxgain": {
+   "mean": -0.1306077348066298,
+   "sd": 0.4543574310884599,
+   "mc_se_of_mean": 0.058657292127706304,
+   "p2.5": -1.0111964779005524,
+   "p97.5": 0.6626985497237567,
+   "min": -1.0196132596685084,
+   "max": 0.7872237569060775,
+   "n": 60
+  },
+  "heldout_gain.skillgate_riskaverse": {
+   "mean": -0.8946593001841622,
+   "sd": 0.6426697665682701,
+   "mc_se_of_mean": 0.08296831010099727,
+   "p2.5": -2.0005680248618787,
+   "p97.5": 0.3762465469613254,
+   "min": -2.5401933701657455,
+   "max": 0.8296961325966851,
+   "n": 60
+  },
+  "heldout_neg_removed_pct.always_without": {
+   "mean": 100.0,
+   "sd": 0.0,
+   "mc_se_of_mean": 0.0,
+   "p2.5": 100.0,
+   "p97.5": 100.0,
+   "min": 100.0,
+   "max": 100.0,
+   "n": 60
+  },
+  "heldout_neg_removed_pct.level_cutoff_080": {
+   "mean": 31.990538476081195,
+   "sd": 2.642737425800421,
+   "mc_se_of_mean": 0.34117593461746965,
+   "p2.5": 27.29762116101545,
+   "p97.5": 37.32570219315121,
+   "min": 24.626865671641795,
+   "max": 38.46153846153846,
+   "n": 60
+  },
+  "heldout_neg_removed_pct.oracle_best_of_two": {
+   "mean": 72.81966447130942,
+   "sd": 3.4111123452730703,
+   "mc_se_of_mean": 0.4403727101761708,
+   "p2.5": 67.65060896041757,
+   "p97.5": 79.30570652173913,
+   "min": 65.2542372881356,
+   "max": 79.81651376146789,
+   "n": 60
+  },
+  "heldout_neg_removed_pct.prior_only_rf": {
+   "mean": 64.49562586898814,
+   "sd": 6.364077656509011,
+   "mc_se_of_mean": 0.8215988925876708,
+   "p2.5": 52.29507688492064,
+   "p97.5": 74.79597244303126,
+   "min": 48.50746268656716,
+   "max": 76.27118644067797,
+   "n": 60
+  },
+  "heldout_neg_removed_pct.skillgate_maxgain": {
+   "mean": 43.45799699594267,
+   "sd": 4.3679373294876,
+   "mc_se_of_mean": 0.5638982844794391,
+   "p2.5": 34.96881400111711,
+   "p97.5": 51.09426536731633,
+   "min": 31.343283582089555,
+   "max": 53.84615384615385,
+   "n": 60
+  },
+  "heldout_neg_removed_pct.skillgate_riskaverse": {
+   "mean": 61.06370053600942,
+   "sd": 3.798383077341752,
+   "mc_se_of_mean": 0.4903691467020228,
+   "p2.5": 54.057084749540316,
+   "p97.5": 67.26931157078216,
+   "min": 49.25373134328358,
+   "max": 68.14159292035397,
+   "n": 60
+  }
+ },
+ "forest_policies_per_split": [
+  {
+   "split": 0,
+   "heldout_gain.always_without": -16.959599447513813,
+   "decision_trial_replay_gain.always_without": -17.40845994475138,
+   "heldout_gain.level_cutoff_080": -0.6454419889502764,
+   "decision_trial_replay_gain.level_cutoff_080": 4.203418508287292,
+   "heldout_gain.oracle_best_of_two": -2.418024861878453,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.531388121546962,
+   "heldout_gain.skillgate_maxgain": -0.604903314917127,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.529005524861878,
+   "heldout_gain.skillgate_riskaverse": -1.0211325966850828,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.891505524861879,
+   "heldout_gain.prior_only_rf": -1.693162983425414,
+   "decision_trial_replay_gain.prior_only_rf": 3.0928867403314917
+  },
+  {
+   "split": 1,
+   "heldout_gain.always_without": -18.371408839779004,
+   "decision_trial_replay_gain.always_without": -16.74747928176796,
+   "heldout_gain.level_cutoff_080": -0.1702348066298343,
+   "decision_trial_replay_gain.level_cutoff_080": 3.8236187845303866,
+   "heldout_gain.oracle_best_of_two": -2.310290055248619,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.235669889502762,
+   "heldout_gain.skillgate_maxgain": -0.28031767955801107,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.010048342541436,
+   "heldout_gain.skillgate_riskaverse": -1.186325966850829,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.4127417127071826,
+   "heldout_gain.prior_only_rf": -2.167541436464089,
+   "decision_trial_replay_gain.prior_only_rf": 2.5054212707182324
+  },
+  {
+   "split": 2,
+   "heldout_gain.always_without": -16.87513812154696,
+   "decision_trial_replay_gain.always_without": -17.342299723756906,
+   "heldout_gain.level_cutoff_080": 0.4245165745856355,
+   "decision_trial_replay_gain.level_cutoff_080": 3.2563881215469612,
+   "heldout_gain.oracle_best_of_two": -1.2404696132596684,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.4292817679558,
+   "heldout_gain.skillgate_maxgain": 0.1570441988950276,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.4211325966850827,
+   "heldout_gain.skillgate_riskaverse": -0.05904696132596694,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.0104627071823202,
+   "heldout_gain.prior_only_rf": -0.26726519337016574,
+   "decision_trial_replay_gain.prior_only_rf": 2.657044198895027
+  },
+  {
+   "split": 3,
+   "heldout_gain.always_without": -18.399309392265195,
+   "decision_trial_replay_gain.always_without": -16.53325276243094,
+   "heldout_gain.level_cutoff_080": -0.5441298342541437,
+   "decision_trial_replay_gain.level_cutoff_080": 3.942230662983425,
+   "heldout_gain.oracle_best_of_two": -2.342817679558011,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.189848066298343,
+   "heldout_gain.skillgate_maxgain": -0.35283149171270717,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.015124309392265,
+   "heldout_gain.skillgate_riskaverse": -0.9056629834254143,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.3344613259668505,
+   "heldout_gain.prior_only_rf": -1.249378453038674,
+   "decision_trial_replay_gain.prior_only_rf": 3.219026243093922
+  },
+  {
+   "split": 4,
+   "heldout_gain.always_without": -16.457872928176794,
+   "decision_trial_replay_gain.always_without": -17.740849447513813,
+   "heldout_gain.level_cutoff_080": -0.14357734806629835,
+   "decision_trial_replay_gain.level_cutoff_080": 3.534772099447515,
+   "heldout_gain.oracle_best_of_two": -1.1402624309392266,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.801450276243093,
+   "heldout_gain.skillgate_maxgain": 0.02382596685082871,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.7508632596685083,
+   "heldout_gain.skillgate_riskaverse": -0.052071823204419984,
+   "decision_trial_replay_gain.skillgate_riskaverse": 2.9831837016574587,
+   "heldout_gain.prior_only_rf": -1.7602209944751381,
+   "decision_trial_replay_gain.prior_only_rf": 2.26664364640884
+  },
+  {
+   "split": 5,
+   "heldout_gain.always_without": -16.79261049723757,
+   "decision_trial_replay_gain.always_without": -17.503004143646407,
+   "heldout_gain.level_cutoff_080": -0.8020718232044197,
+   "decision_trial_replay_gain.level_cutoff_080": 3.836153314917127,
+   "heldout_gain.oracle_best_of_two": -1.9177486187845305,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.048653314917127,
+   "heldout_gain.skillgate_maxgain": -0.3038674033149171,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.426243093922652,
+   "heldout_gain.skillgate_riskaverse": -0.918853591160221,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.835497237569061,
+   "heldout_gain.prior_only_rf": -1.525828729281768,
+   "decision_trial_replay_gain.prior_only_rf": 3.4760704419889503
+  },
+  {
+   "split": 6,
+   "heldout_gain.always_without": -17.118232044198898,
+   "decision_trial_replay_gain.always_without": -17.46177486187845,
+   "heldout_gain.level_cutoff_080": -0.7033839779005524,
+   "decision_trial_replay_gain.level_cutoff_080": 4.031629834254144,
+   "heldout_gain.oracle_best_of_two": -1.2814226519337015,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.463397790055249,
+   "heldout_gain.skillgate_maxgain": -0.46346685082872924,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.105662983425415,
+   "heldout_gain.skillgate_riskaverse": -1.159254143646409,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.5943370165745856,
+   "heldout_gain.prior_only_rf": -1.3332872928176798,
+   "decision_trial_replay_gain.prior_only_rf": 3.048860497237569
+  },
+  {
+   "split": 7,
+   "heldout_gain.always_without": -16.776450276243093,
+   "decision_trial_replay_gain.always_without": -17.497997237569063,
+   "heldout_gain.level_cutoff_080": 0.27872928176795575,
+   "decision_trial_replay_gain.level_cutoff_080": 3.597410220994475,
+   "heldout_gain.oracle_best_of_two": -0.6370165745856354,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.109633977900552,
+   "heldout_gain.skillgate_maxgain": -0.07872928176795575,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.8273480662983426,
+   "heldout_gain.skillgate_riskaverse": -0.7274861878453038,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.4684392265193367,
+   "heldout_gain.prior_only_rf": -0.23080110497237571,
+   "decision_trial_replay_gain.prior_only_rf": 3.4720303867403315
+  },
+  {
+   "split": 8,
+   "heldout_gain.always_without": -17.69530386740331,
+   "decision_trial_replay_gain.always_without": -17.000587016574585,
+   "heldout_gain.level_cutoff_080": 0.14640883977900554,
+   "decision_trial_replay_gain.level_cutoff_080": 4.114157458563536,
+   "heldout_gain.oracle_best_of_two": -1.9836325966850827,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.130697513812155,
+   "heldout_gain.skillgate_maxgain": 0.3578729281767956,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.135566298342542,
+   "heldout_gain.skillgate_riskaverse": -0.777624309392265,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.5617058011049725,
+   "heldout_gain.prior_only_rf": -1.3058011049723757,
+   "decision_trial_replay_gain.prior_only_rf": 3.3375000000000004
+  },
+  {
+   "split": 9,
+   "heldout_gain.always_without": -16.691988950276244,
+   "decision_trial_replay_gain.always_without": -17.45390193370166,
+   "heldout_gain.level_cutoff_080": -0.13680939226519337,
+   "decision_trial_replay_gain.level_cutoff_080": 3.5329765193370166,
+   "heldout_gain.oracle_best_of_two": -1.4281077348066298,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.0060082872928175,
+   "heldout_gain.skillgate_maxgain": -0.04979281767955802,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.809703038674033,
+   "heldout_gain.skillgate_riskaverse": -0.6055248618784531,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.219337016574585,
+   "heldout_gain.prior_only_rf": -0.9636740331491713,
+   "decision_trial_replay_gain.prior_only_rf": 2.480766574585636
+  },
+  {
+   "split": 10,
+   "heldout_gain.always_without": -17.631560773480665,
+   "decision_trial_replay_gain.always_without": -17.00065607734807,
+   "heldout_gain.level_cutoff_080": 0.306353591160221,
+   "decision_trial_replay_gain.level_cutoff_080": 3.8844613259668503,
+   "heldout_gain.oracle_best_of_two": -1.7704419889502765,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.302520718232045,
+   "heldout_gain.skillgate_maxgain": 0.3167127071823205,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.815538674033149,
+   "heldout_gain.skillgate_riskaverse": -0.4882596685082873,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.45203729281768,
+   "heldout_gain.prior_only_rf": -0.9223756906077349,
+   "decision_trial_replay_gain.prior_only_rf": 2.4410566298342538
+  },
+  {
+   "split": 11,
+   "heldout_gain.always_without": -18.587638121546963,
+   "decision_trial_replay_gain.always_without": -16.41419198895028,
+   "heldout_gain.level_cutoff_080": -0.6570441988950275,
+   "decision_trial_replay_gain.level_cutoff_080": 4.048653314917127,
+   "heldout_gain.oracle_best_of_two": -2.1424723756906077,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.3207527624309385,
+   "heldout_gain.skillgate_maxgain": -0.8712016574585637,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.03957182320442,
+   "heldout_gain.skillgate_riskaverse": -1.633425414364641,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.7056284530386736,
+   "heldout_gain.prior_only_rf": -1.18439226519337,
+   "decision_trial_replay_gain.prior_only_rf": 3.2121201657458567
+  },
+  {
+   "split": 12,
+   "heldout_gain.always_without": -17.13218232044199,
+   "decision_trial_replay_gain.always_without": -17.368439226519335,
+   "heldout_gain.level_cutoff_080": -0.11139502762430933,
+   "decision_trial_replay_gain.level_cutoff_080": 3.848377071823205,
+   "heldout_gain.oracle_best_of_two": -2.138674033149171,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.4536947513812155,
+   "heldout_gain.skillgate_maxgain": -0.4498618784530387,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.474240331491713,
+   "heldout_gain.skillgate_riskaverse": -1.1052486187845303,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.933252762430939,
+   "heldout_gain.prior_only_rf": -1.6966160220994473,
+   "decision_trial_replay_gain.prior_only_rf": 2.9521754143646413
+  },
+  {
+   "split": 13,
+   "heldout_gain.always_without": -16.27430939226519,
+   "decision_trial_replay_gain.always_without": -17.73729281767956,
+   "heldout_gain.level_cutoff_080": -0.1923342541436464,
+   "decision_trial_replay_gain.level_cutoff_080": 3.850207182320442,
+   "heldout_gain.oracle_best_of_two": -1.3375690607734807,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.179178176795581,
+   "heldout_gain.skillgate_maxgain": -0.2875690607734806,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.958529005524862,
+   "heldout_gain.skillgate_riskaverse": -0.6910220994475138,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.6653314917127067,
+   "heldout_gain.prior_only_rf": -1.0934392265193371,
+   "decision_trial_replay_gain.prior_only_rf": 2.7601519337016573
+  },
+  {
+   "split": 14,
+   "heldout_gain.always_without": -17.059944751381217,
+   "decision_trial_replay_gain.always_without": -17.165607734806628,
+   "heldout_gain.level_cutoff_080": -0.28232044198895023,
+   "decision_trial_replay_gain.level_cutoff_080": 4.163294198895027,
+   "heldout_gain.oracle_best_of_two": -2.05828729281768,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.525621546961326,
+   "heldout_gain.skillgate_maxgain": -0.48287292817679567,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.179385359116021,
+   "heldout_gain.skillgate_riskaverse": -1.0011049723756906,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.714433701657458,
+   "heldout_gain.prior_only_rf": -1.6654696132596685,
+   "decision_trial_replay_gain.prior_only_rf": 3.216609116022099
+  },
+  {
+   "split": 15,
+   "heldout_gain.always_without": -18.795580110497234,
+   "decision_trial_replay_gain.always_without": -16.23221685082873,
+   "heldout_gain.level_cutoff_080": -0.5626381215469614,
+   "decision_trial_replay_gain.level_cutoff_080": 4.503867403314916,
+   "heldout_gain.oracle_best_of_two": -2.5655386740331494,
+   "decision_trial_replay_gain.oracle_best_of_two": 7.069578729281768,
+   "heldout_gain.skillgate_maxgain": -0.5158149171270718,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.8262085635359115,
+   "heldout_gain.skillgate_riskaverse": -1.6800414364640883,
+   "decision_trial_replay_gain.skillgate_riskaverse": 4.595096685082874,
+   "heldout_gain.prior_only_rf": -2.3759668508287297,
+   "decision_trial_replay_gain.prior_only_rf": 3.362948895027624
+  },
+  {
+   "split": 16,
+   "heldout_gain.always_without": -16.682803867403315,
+   "decision_trial_replay_gain.always_without": -17.469509668508287,
+   "heldout_gain.level_cutoff_080": 0.2223756906077348,
+   "decision_trial_replay_gain.level_cutoff_080": 3.6042472375690617,
+   "heldout_gain.oracle_best_of_two": -1.447306629834254,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.060842541436464,
+   "heldout_gain.skillgate_maxgain": 0.027071823204419882,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.744302486187846,
+   "heldout_gain.skillgate_riskaverse": -0.5623618784530388,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.1792817679558016,
+   "heldout_gain.prior_only_rf": -0.5132596685082872,
+   "decision_trial_replay_gain.prior_only_rf": 2.969164364640884
+  },
+  {
+   "split": 17,
+   "heldout_gain.always_without": -17.088743093922652,
+   "decision_trial_replay_gain.always_without": -17.195441988950275,
+   "heldout_gain.level_cutoff_080": 0.05310773480662985,
+   "decision_trial_replay_gain.level_cutoff_080": 3.9345303867403314,
+   "heldout_gain.oracle_best_of_two": -1.6442679558011053,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.36553867403315,
+   "heldout_gain.skillgate_maxgain": -0.5397099447513812,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.9836325966850836,
+   "heldout_gain.skillgate_riskaverse": -0.7339088397790055,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.7011395027624316,
+   "heldout_gain.prior_only_rf": -0.18984806629834253,
+   "decision_trial_replay_gain.prior_only_rf": 3.205559392265194
+  },
+  {
+   "split": 18,
+   "heldout_gain.always_without": -16.140814917127074,
+   "decision_trial_replay_gain.always_without": -17.897306629834254,
+   "heldout_gain.level_cutoff_080": -0.0799723756906077,
+   "decision_trial_replay_gain.level_cutoff_080": 3.862948895027624,
+   "heldout_gain.oracle_best_of_two": -0.7151243093922652,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.886325966850829,
+   "heldout_gain.skillgate_maxgain": 0.299792817679558,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.098169889502762,
+   "heldout_gain.skillgate_riskaverse": 0.18045580110497228,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.499896408839779,
+   "heldout_gain.prior_only_rf": -0.0996546961325968,
+   "decision_trial_replay_gain.prior_only_rf": 3.27399861878453
+  },
+  {
+   "split": 19,
+   "heldout_gain.always_without": -16.78825966850829,
+   "decision_trial_replay_gain.always_without": -17.445787292817677,
+   "heldout_gain.level_cutoff_080": 0.07679558011049725,
+   "decision_trial_replay_gain.level_cutoff_080": 4.083874309392265,
+   "heldout_gain.oracle_best_of_two": -1.2095303867403318,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.060669889502762,
+   "heldout_gain.skillgate_maxgain": -0.2071132596685082,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.152866022099447,
+   "heldout_gain.skillgate_riskaverse": -0.37693370165745865,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.5706146408839774,
+   "heldout_gain.prior_only_rf": -1.5550414364640883,
+   "decision_trial_replay_gain.prior_only_rf": 2.8297651933701657
+  },
+  {
+   "split": 20,
+   "heldout_gain.always_without": -18.077417127071822,
+   "decision_trial_replay_gain.always_without": -16.725932320441988,
+   "heldout_gain.level_cutoff_080": -0.09799723756906074,
+   "decision_trial_replay_gain.level_cutoff_080": 3.9889157458563536,
+   "heldout_gain.oracle_best_of_two": -2.8150552486187848,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.247306629834254,
+   "heldout_gain.skillgate_maxgain": 0.21754143646408836,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.485669889502762,
+   "heldout_gain.skillgate_riskaverse": -0.6973066298342543,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.47496546961326,
+   "heldout_gain.prior_only_rf": -1.6310773480662986,
+   "decision_trial_replay_gain.prior_only_rf": 2.5898135359116026
+  },
+  {
+   "split": 21,
+   "heldout_gain.always_without": -17.682044198895028,
+   "decision_trial_replay_gain.always_without": -17.07417127071823,
+   "heldout_gain.level_cutoff_080": -0.3393646408839779,
+   "decision_trial_replay_gain.level_cutoff_080": 4.038156077348066,
+   "heldout_gain.oracle_best_of_two": -2.017058011049724,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.401761049723756,
+   "heldout_gain.skillgate_maxgain": 0.19157458563535906,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.108632596685083,
+   "heldout_gain.skillgate_riskaverse": -0.9084254143646411,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.436153314917127,
+   "heldout_gain.prior_only_rf": -1.9413674033149173,
+   "decision_trial_replay_gain.prior_only_rf": 2.671754143646409
+  },
+  {
+   "split": 22,
+   "heldout_gain.always_without": -18.397375690607735,
+   "decision_trial_replay_gain.always_without": -16.702037292817682,
+   "heldout_gain.level_cutoff_080": -0.5341160220994475,
+   "decision_trial_replay_gain.level_cutoff_080": 4.159219613259669,
+   "heldout_gain.oracle_best_of_two": -2.687292817679558,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.528729281767956,
+   "heldout_gain.skillgate_maxgain": -0.5115331491712707,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.604523480662984,
+   "heldout_gain.skillgate_riskaverse": -1.6172651933701658,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.6833218232044205,
+   "heldout_gain.prior_only_rf": -2.4769337016574586,
+   "decision_trial_replay_gain.prior_only_rf": 3.0437845303867404
+  },
+  {
+   "split": 23,
+   "heldout_gain.always_without": -17.190124309392264,
+   "decision_trial_replay_gain.always_without": -17.1833908839779,
+   "heldout_gain.level_cutoff_080": -0.4095994475138121,
+   "decision_trial_replay_gain.level_cutoff_080": 3.5345994475138123,
+   "heldout_gain.oracle_best_of_two": -2.1422651933701657,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.105904696132597,
+   "heldout_gain.skillgate_maxgain": -0.2656077348066298,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.9534530386740325,
+   "heldout_gain.skillgate_riskaverse": -1.0629834254143646,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.497272099447514,
+   "heldout_gain.prior_only_rf": -1.7845994475138123,
+   "decision_trial_replay_gain.prior_only_rf": 2.6694751381215474
+  },
+  {
+   "split": 24,
+   "heldout_gain.always_without": -16.090814917127073,
+   "decision_trial_replay_gain.always_without": -17.831837016574585,
+   "heldout_gain.level_cutoff_080": 0.06533149171270716,
+   "decision_trial_replay_gain.level_cutoff_080": 4.135048342541436,
+   "heldout_gain.oracle_best_of_two": -0.9267955801104972,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.504212707182322,
+   "heldout_gain.skillgate_maxgain": -0.43888121546961334,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.529488950276243,
+   "heldout_gain.skillgate_riskaverse": -1.5410911602209942,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.522203038674033,
+   "heldout_gain.prior_only_rf": -2.027831491712707,
+   "decision_trial_replay_gain.prior_only_rf": 3.0325966850828734
+  },
+  {
+   "split": 25,
+   "heldout_gain.always_without": -16.972375690607734,
+   "decision_trial_replay_gain.always_without": -17.178349447513813,
+   "heldout_gain.level_cutoff_080": 0.2592541436464088,
+   "decision_trial_replay_gain.level_cutoff_080": 3.7987223756906072,
+   "heldout_gain.oracle_best_of_two": -0.6094613259668508,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.968508287292818,
+   "heldout_gain.skillgate_maxgain": 0.5433701657458564,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.084841160220995,
+   "heldout_gain.skillgate_riskaverse": 0.5403314917127071,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.458667127071824,
+   "heldout_gain.prior_only_rf": 0.10428176795580116,
+   "decision_trial_replay_gain.prior_only_rf": 3.2001035911602207
+  },
+  {
+   "split": 26,
+   "heldout_gain.always_without": -16.408908839779006,
+   "decision_trial_replay_gain.always_without": -17.647203038674032,
+   "heldout_gain.level_cutoff_080": 0.3730662983425415,
+   "decision_trial_replay_gain.level_cutoff_080": 4.018715469613259,
+   "heldout_gain.oracle_best_of_two": -1.5860497237569062,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.483736187845304,
+   "heldout_gain.skillgate_maxgain": 0.5930939226519337,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.3363604972375684,
+   "heldout_gain.skillgate_riskaverse": -0.48453038674033144,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.3467886740331494,
+   "heldout_gain.prior_only_rf": -1.0154005524861878,
+   "decision_trial_replay_gain.prior_only_rf": 2.587223756906077
+  },
+  {
+   "split": 27,
+   "heldout_gain.always_without": -16.489157458563533,
+   "decision_trial_replay_gain.always_without": -17.805317679558012,
+   "heldout_gain.level_cutoff_080": 0.12230662983425412,
+   "decision_trial_replay_gain.level_cutoff_080": 3.5253107734806624,
+   "heldout_gain.oracle_best_of_two": -0.8367403314917128,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.765193370165745,
+   "heldout_gain.skillgate_maxgain": 0.06719613259668501,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.6753798342541435,
+   "heldout_gain.skillgate_riskaverse": -0.6904005524861878,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.245752762430939,
+   "heldout_gain.prior_only_rf": -1.2822513812154697,
+   "decision_trial_replay_gain.prior_only_rf": 2.269267955801105
+  },
+  {
+   "split": 28,
+   "heldout_gain.always_without": -17.028453038674034,
+   "decision_trial_replay_gain.always_without": -17.56467541436464,
+   "heldout_gain.level_cutoff_080": 0.4767955801104972,
+   "decision_trial_replay_gain.level_cutoff_080": 3.710704419889503,
+   "heldout_gain.oracle_best_of_two": -1.4994475138121548,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.1355317679558015,
+   "heldout_gain.skillgate_maxgain": 0.12872928176795576,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.150863259668508,
+   "heldout_gain.skillgate_riskaverse": -0.7640883977900552,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.273066298342541,
+   "heldout_gain.prior_only_rf": -1.0960635359116022,
+   "decision_trial_replay_gain.prior_only_rf": 2.3034185082872924
+  },
+  {
+   "split": 29,
+   "heldout_gain.always_without": -18.12693370165746,
+   "decision_trial_replay_gain.always_without": -16.794440607734806,
+   "heldout_gain.level_cutoff_080": 0.022099447513812175,
+   "decision_trial_replay_gain.level_cutoff_080": 3.858701657458563,
+   "heldout_gain.oracle_best_of_two": -2.3397099447513816,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.355732044198896,
+   "heldout_gain.skillgate_maxgain": 0.06961325966850829,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.8436464088397795,
+   "heldout_gain.skillgate_riskaverse": -0.9915055248618785,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.142748618784531,
+   "heldout_gain.prior_only_rf": -2.028453038674033,
+   "decision_trial_replay_gain.prior_only_rf": 2.530006906077348
+  },
+  {
+   "split": 30,
+   "heldout_gain.always_without": -16.54198895027624,
+   "decision_trial_replay_gain.always_without": -17.68425414364641,
+   "heldout_gain.level_cutoff_080": 0.44613259668508287,
+   "decision_trial_replay_gain.level_cutoff_080": 3.79167817679558,
+   "heldout_gain.oracle_best_of_two": -0.48093922651933707,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.004316298342542,
+   "heldout_gain.skillgate_maxgain": 0.4473066298342541,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.839191988950277,
+   "heldout_gain.skillgate_riskaverse": 0.033149171270718356,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.2375690607734806,
+   "heldout_gain.prior_only_rf": -0.15801104972375687,
+   "decision_trial_replay_gain.prior_only_rf": 3.0885013812154702
+  },
+  {
+   "split": 31,
+   "heldout_gain.always_without": -17.64171270718232,
+   "decision_trial_replay_gain.always_without": -16.949309392265192,
+   "heldout_gain.level_cutoff_080": 0.07859116022099452,
+   "decision_trial_replay_gain.level_cutoff_080": 4.039468232044199,
+   "heldout_gain.oracle_best_of_two": -1.6901933701657463,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.619509668508288,
+   "heldout_gain.skillgate_maxgain": -0.0948204419889503,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.367437845303868,
+   "heldout_gain.skillgate_riskaverse": -1.005110497237569,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.448169889502762,
+   "heldout_gain.prior_only_rf": -1.6837707182320445,
+   "decision_trial_replay_gain.prior_only_rf": 2.5083218232044198
+  },
+  {
+   "split": 32,
+   "heldout_gain.always_without": -17.608908839779,
+   "decision_trial_replay_gain.always_without": -16.980214088397787,
+   "heldout_gain.level_cutoff_080": -0.5976519337016575,
+   "decision_trial_replay_gain.level_cutoff_080": 4.231180939226519,
+   "heldout_gain.oracle_best_of_two": -1.543024861878453,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.562085635359116,
+   "heldout_gain.skillgate_maxgain": -0.1502762430939227,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.430628453038675,
+   "heldout_gain.skillgate_riskaverse": -1.515745856353591,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.896063535911603,
+   "heldout_gain.prior_only_rf": -1.7513121546961326,
+   "decision_trial_replay_gain.prior_only_rf": 3.0217196132596684
+  },
+  {
+   "split": 33,
+   "heldout_gain.always_without": -17.388812154696133,
+   "decision_trial_replay_gain.always_without": -17.066781767955803,
+   "heldout_gain.level_cutoff_080": -0.2817679558011049,
+   "decision_trial_replay_gain.level_cutoff_080": 3.7734116022099444,
+   "heldout_gain.oracle_best_of_two": -2.0312154696132594,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.0069060773480665,
+   "heldout_gain.skillgate_maxgain": -0.6787983425414366,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.936671270718232,
+   "heldout_gain.skillgate_riskaverse": -1.5928176795580111,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.360186464088398,
+   "heldout_gain.prior_only_rf": -2.2488950276243096,
+   "decision_trial_replay_gain.prior_only_rf": 2.6941298342541433
+  },
+  {
+   "split": 34,
+   "heldout_gain.always_without": -19.077624309392267,
+   "decision_trial_replay_gain.always_without": -16.062189226519337,
+   "heldout_gain.level_cutoff_080": -0.8101519337016574,
+   "decision_trial_replay_gain.level_cutoff_080": 4.362189226519337,
+   "heldout_gain.oracle_best_of_two": -3.200552486187845,
+   "decision_trial_replay_gain.oracle_best_of_two": 7.02710635359116,
+   "heldout_gain.skillgate_maxgain": -0.5316988950276244,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.612707182320442,
+   "heldout_gain.skillgate_riskaverse": -2.5401933701657455,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.9353245856353594,
+   "heldout_gain.prior_only_rf": -3.1029696132596682,
+   "decision_trial_replay_gain.prior_only_rf": 3.358183701657458
+  },
+  {
+   "split": 35,
+   "heldout_gain.always_without": -16.15600828729282,
+   "decision_trial_replay_gain.always_without": -17.946305248618785,
+   "heldout_gain.level_cutoff_080": -0.2560773480662983,
+   "decision_trial_replay_gain.level_cutoff_080": 4.046546961325967,
+   "heldout_gain.oracle_best_of_two": -1.2783149171270718,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.334046961325967,
+   "heldout_gain.skillgate_maxgain": -0.3053867403314916,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.088708563535912,
+   "heldout_gain.skillgate_riskaverse": -0.7223066298342541,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.449758287292818,
+   "heldout_gain.prior_only_rf": -1.302831491712707,
+   "decision_trial_replay_gain.prior_only_rf": 2.7669198895027622
+  },
+  {
+   "split": 36,
+   "heldout_gain.always_without": -17.76795580110497,
+   "decision_trial_replay_gain.always_without": -17.05680248618784,
+   "heldout_gain.level_cutoff_080": 0.4037292817679558,
+   "decision_trial_replay_gain.level_cutoff_080": 3.6154350828729283,
+   "heldout_gain.oracle_best_of_two": -1.6314917127071824,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.185359116022099,
+   "heldout_gain.skillgate_maxgain": -0.055524861878453145,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.054316298342541,
+   "heldout_gain.skillgate_riskaverse": -1.0765193370165744,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.079385359116022,
+   "heldout_gain.prior_only_rf": -1.5368093922651933,
+   "decision_trial_replay_gain.prior_only_rf": 2.5514502762430937
+  },
+  {
+   "split": 37,
+   "heldout_gain.always_without": -17.64930939226519,
+   "decision_trial_replay_gain.always_without": -16.937948895027624,
+   "heldout_gain.level_cutoff_080": -0.7838397790055249,
+   "decision_trial_replay_gain.level_cutoff_080": 4.174067679558012,
+   "heldout_gain.oracle_best_of_two": -3.0287292817679554,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.765366022099448,
+   "heldout_gain.skillgate_maxgain": -0.8126381215469615,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.947272099447514,
+   "heldout_gain.skillgate_riskaverse": -1.9632596685082875,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.9833908839779006,
+   "heldout_gain.prior_only_rf": -2.981698895027624,
+   "decision_trial_replay_gain.prior_only_rf": 3.391747237569061
+  },
+  {
+   "split": 38,
+   "heldout_gain.always_without": -17.65870165745856,
+   "decision_trial_replay_gain.always_without": -16.98435773480663,
+   "heldout_gain.level_cutoff_080": -0.28522099447513816,
+   "decision_trial_replay_gain.level_cutoff_080": 3.9145718232044198,
+   "heldout_gain.oracle_best_of_two": -2.2068370165745854,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.256388121546961,
+   "heldout_gain.skillgate_maxgain": -0.5814226519337019,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.3302831491712706,
+   "heldout_gain.skillgate_riskaverse": -1.490953038674033,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.6045580110497237,
+   "heldout_gain.prior_only_rf": -1.0450966850828731,
+   "decision_trial_replay_gain.prior_only_rf": 3.6001381215469612
+  },
+  {
+   "split": 39,
+   "heldout_gain.always_without": -18.346754143646404,
+   "decision_trial_replay_gain.always_without": -16.560220994475134,
+   "heldout_gain.level_cutoff_080": 0.056629834254143634,
+   "decision_trial_replay_gain.level_cutoff_080": 4.245407458563536,
+   "heldout_gain.oracle_best_of_two": -2.6401243093922653,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.846512430939226,
+   "heldout_gain.skillgate_maxgain": 0.2576657458563536,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.8649171270718226,
+   "heldout_gain.skillgate_riskaverse": -1.0278314917127072,
+   "decision_trial_replay_gain.skillgate_riskaverse": 4.238156077348066,
+   "heldout_gain.prior_only_rf": -1.759046961325967,
+   "decision_trial_replay_gain.prior_only_rf": 3.012672651933702
+  },
+  {
+   "split": 40,
+   "heldout_gain.always_without": -19.031906077348065,
+   "decision_trial_replay_gain.always_without": -16.3875,
+   "heldout_gain.level_cutoff_080": -0.17237569060773483,
+   "decision_trial_replay_gain.level_cutoff_080": 3.8821823204419887,
+   "heldout_gain.oracle_best_of_two": -2.8905386740331496,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.481940607734805,
+   "heldout_gain.skillgate_maxgain": -1.005939226519337,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.4136049723756905,
+   "heldout_gain.skillgate_riskaverse": -2.0343232044198896,
+   "decision_trial_replay_gain.skillgate_riskaverse": 4.06256906077348,
+   "heldout_gain.prior_only_rf": -2.930317679558011,
+   "decision_trial_replay_gain.prior_only_rf": 3.1764157458563536
+  },
+  {
+   "split": 41,
+   "heldout_gain.always_without": -17.306698895027626,
+   "decision_trial_replay_gain.always_without": -17.210773480662986,
+   "heldout_gain.level_cutoff_080": 0.10497237569060777,
+   "decision_trial_replay_gain.level_cutoff_080": 3.7878107734806634,
+   "heldout_gain.oracle_best_of_two": -1.0224447513812156,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.093542817679558,
+   "heldout_gain.skillgate_maxgain": 0.036187845303867316,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.164882596685083,
+   "heldout_gain.skillgate_riskaverse": -1.0393646408839778,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.2725828729281767,
+   "heldout_gain.prior_only_rf": -1.1510359116022102,
+   "decision_trial_replay_gain.prior_only_rf": 2.3664019337016575
+  },
+  {
+   "split": 42,
+   "heldout_gain.always_without": -18.667955801104974,
+   "decision_trial_replay_gain.always_without": -16.39202348066298,
+   "heldout_gain.level_cutoff_080": -0.4200966850828729,
+   "decision_trial_replay_gain.level_cutoff_080": 4.1228591160220995,
+   "heldout_gain.oracle_best_of_two": -2.7355662983425417,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.688087016574586,
+   "heldout_gain.skillgate_maxgain": -1.0196132596685084,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.810497237569061,
+   "heldout_gain.skillgate_riskaverse": -1.4890193370165747,
+   "decision_trial_replay_gain.skillgate_riskaverse": 4.227486187845304,
+   "heldout_gain.prior_only_rf": -1.2834944751381214,
+   "decision_trial_replay_gain.prior_only_rf": 4.414502762430939
+  },
+  {
+   "split": 43,
+   "heldout_gain.always_without": -17.293439226519336,
+   "decision_trial_replay_gain.always_without": -17.21875,
+   "heldout_gain.level_cutoff_080": -0.28791436464088394,
+   "decision_trial_replay_gain.level_cutoff_080": 3.9722375690607743,
+   "heldout_gain.oracle_best_of_two": -1.2640193370165747,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.211912983425414,
+   "heldout_gain.skillgate_maxgain": -0.47520718232044196,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.299516574585635,
+   "heldout_gain.skillgate_riskaverse": -0.8154696132596686,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.6490331491712706,
+   "heldout_gain.prior_only_rf": -2.058563535911602,
+   "decision_trial_replay_gain.prior_only_rf": 2.5190262430939225
+  },
+  {
+   "split": 44,
+   "heldout_gain.always_without": -14.520303867403314,
+   "decision_trial_replay_gain.always_without": -18.619820441988953,
+   "heldout_gain.level_cutoff_080": 0.5165745856353591,
+   "decision_trial_replay_gain.level_cutoff_080": 3.687396408839779,
+   "heldout_gain.oracle_best_of_two": 0.3042127071823204,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.687085635359116,
+   "heldout_gain.skillgate_maxgain": 0.6302486187845303,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.805490331491713,
+   "heldout_gain.skillgate_riskaverse": 0.8296961325966851,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.56978591160221,
+   "heldout_gain.prior_only_rf": 0.1399861878453038,
+   "decision_trial_replay_gain.prior_only_rf": 2.833183701657459
+  },
+  {
+   "split": 45,
+   "heldout_gain.always_without": -17.429696132596685,
+   "decision_trial_replay_gain.always_without": -17.119544198895024,
+   "heldout_gain.level_cutoff_080": 0.018439226519336993,
+   "decision_trial_replay_gain.level_cutoff_080": 3.842023480662983,
+   "heldout_gain.oracle_best_of_two": -1.426381215469613,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.235186464088398,
+   "heldout_gain.skillgate_maxgain": 0.44564917127071824,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.9103591160220996,
+   "heldout_gain.skillgate_riskaverse": -0.7518646408839779,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.245062154696133,
+   "heldout_gain.prior_only_rf": -1.1841850828729281,
+   "decision_trial_replay_gain.prior_only_rf": 2.5910911602209943
+  },
+  {
+   "split": 46,
+   "heldout_gain.always_without": -15.79896408839779,
+   "decision_trial_replay_gain.always_without": -18.03370165745857,
+   "heldout_gain.level_cutoff_080": 0.5239640883977901,
+   "decision_trial_replay_gain.level_cutoff_080": 3.226657458563535,
+   "heldout_gain.oracle_best_of_two": 0.20738950276243087,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.491229281767956,
+   "heldout_gain.skillgate_maxgain": 0.6920580110497238,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.3178522099447516,
+   "heldout_gain.skillgate_riskaverse": -0.14178176795580114,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.0985842541436464,
+   "heldout_gain.prior_only_rf": 0.011049723756906058,
+   "decision_trial_replay_gain.prior_only_rf": 2.0097030386740333
+  },
+  {
+   "split": 47,
+   "heldout_gain.always_without": -15.846823204419888,
+   "decision_trial_replay_gain.always_without": -17.98214779005525,
+   "heldout_gain.level_cutoff_080": 0.3680939226519337,
+   "decision_trial_replay_gain.level_cutoff_080": 3.8514157458563534,
+   "heldout_gain.oracle_best_of_two": -0.9529696132596684,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.146339779005525,
+   "heldout_gain.skillgate_maxgain": 0.4289364640883978,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.914399171270718,
+   "heldout_gain.skillgate_riskaverse": -0.44806629834254147,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.5073895027624307,
+   "heldout_gain.prior_only_rf": -0.4227209944751381,
+   "decision_trial_replay_gain.prior_only_rf": 2.9421270718232044
+  },
+  {
+   "split": 48,
+   "heldout_gain.always_without": -18.337569060773482,
+   "decision_trial_replay_gain.always_without": -16.591056629834252,
+   "heldout_gain.level_cutoff_080": -0.29668508287292816,
+   "decision_trial_replay_gain.level_cutoff_080": 4.058390883977901,
+   "heldout_gain.oracle_best_of_two": -2.6013812154696137,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.372030386740331,
+   "heldout_gain.skillgate_maxgain": -0.44613259668508287,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.347617403314917,
+   "heldout_gain.skillgate_riskaverse": -1.3198204419889503,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.6357044198895023,
+   "heldout_gain.prior_only_rf": -2.4228591160220994,
+   "decision_trial_replay_gain.prior_only_rf": 2.8786256906077345
+  },
+  {
+   "split": 49,
+   "heldout_gain.always_without": -18.31595303867403,
+   "decision_trial_replay_gain.always_without": -16.655697513812154,
+   "heldout_gain.level_cutoff_080": -0.6471685082872927,
+   "decision_trial_replay_gain.level_cutoff_080": 4.257700276243094,
+   "heldout_gain.oracle_best_of_two": -3.0113259668508285,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.79378453038674,
+   "heldout_gain.skillgate_maxgain": -0.52810773480663,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.708114640883977,
+   "heldout_gain.skillgate_riskaverse": -1.3464088397790055,
+   "decision_trial_replay_gain.skillgate_riskaverse": 4.255593922651934,
+   "heldout_gain.prior_only_rf": -3.1995165745856355,
+   "decision_trial_replay_gain.prior_only_rf": 3.1241367403314917
+  },
+  {
+   "split": 50,
+   "heldout_gain.always_without": -18.09488950276243,
+   "decision_trial_replay_gain.always_without": -16.934081491712707,
+   "heldout_gain.level_cutoff_080": -0.9857044198895027,
+   "decision_trial_replay_gain.level_cutoff_080": 3.8982044198895025,
+   "heldout_gain.oracle_best_of_two": -2.4604972375690606,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.491401933701657,
+   "heldout_gain.skillgate_maxgain": -1.0159530386740332,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.341263812154696,
+   "heldout_gain.skillgate_riskaverse": -1.6993093922651932,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.8737914364640886,
+   "heldout_gain.prior_only_rf": -2.614502762430939,
+   "decision_trial_replay_gain.prior_only_rf": 3.2360497237569055
+  },
+  {
+   "split": 51,
+   "heldout_gain.always_without": -17.483494475138123,
+   "decision_trial_replay_gain.always_without": -17.00631906077348,
+   "heldout_gain.level_cutoff_080": -0.1763812154696132,
+   "decision_trial_replay_gain.level_cutoff_080": 4.037845303867404,
+   "heldout_gain.oracle_best_of_two": -2.029212707182321,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.424654696132596,
+   "heldout_gain.skillgate_maxgain": -0.5493093922651933,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.8270027624309395,
+   "heldout_gain.skillgate_riskaverse": -1.0114640883977901,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.8925759668508286,
+   "heldout_gain.prior_only_rf": -1.905110497237569,
+   "decision_trial_replay_gain.prior_only_rf": 3.5056629834254145
+  },
+  {
+   "split": 52,
+   "heldout_gain.always_without": -15.464986187845303,
+   "decision_trial_replay_gain.always_without": -17.989330110497235,
+   "heldout_gain.level_cutoff_080": 0.6366712707182322,
+   "decision_trial_replay_gain.level_cutoff_080": 3.863950276243094,
+   "heldout_gain.oracle_best_of_two": -0.5712016574585634,
+   "decision_trial_replay_gain.oracle_best_of_two": 5.968819060773481,
+   "heldout_gain.skillgate_maxgain": 0.7872237569060775,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.086947513812154,
+   "heldout_gain.skillgate_riskaverse": 0.14143646408839777,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.376415745856353,
+   "heldout_gain.prior_only_rf": -0.2517955801104973,
+   "decision_trial_replay_gain.prior_only_rf": 2.3905732044198897
+  },
+  {
+   "split": 53,
+   "heldout_gain.always_without": -17.725414364640883,
+   "decision_trial_replay_gain.always_without": -17.118128453038675,
+   "heldout_gain.level_cutoff_080": -0.03314917127071817,
+   "decision_trial_replay_gain.level_cutoff_080": 4.197099447513812,
+   "heldout_gain.oracle_best_of_two": -2.175828729281768,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.556802486187845,
+   "heldout_gain.skillgate_maxgain": -0.21250000000000002,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.5920580110497236,
+   "heldout_gain.skillgate_riskaverse": -1.7000690607734805,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.9101174033149166,
+   "heldout_gain.prior_only_rf": -1.9499309392265192,
+   "decision_trial_replay_gain.prior_only_rf": 3.32185773480663
+  },
+  {
+   "split": 54,
+   "heldout_gain.always_without": -17.768784530386743,
+   "decision_trial_replay_gain.always_without": -16.963846685082874,
+   "heldout_gain.level_cutoff_080": 0.17037292817679567,
+   "decision_trial_replay_gain.level_cutoff_080": 3.991056629834254,
+   "heldout_gain.oracle_best_of_two": -1.9374309392265192,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.4765538674033145,
+   "heldout_gain.skillgate_maxgain": 0.10006906077348066,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.454247237569061,
+   "heldout_gain.skillgate_riskaverse": -1.5893646408839774,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.7852555248618787,
+   "heldout_gain.prior_only_rf": -2.223756906077348,
+   "decision_trial_replay_gain.prior_only_rf": 2.8529696132596682
+  },
+  {
+   "split": 55,
+   "heldout_gain.always_without": -17.894889502762435,
+   "decision_trial_replay_gain.always_without": -16.906284530386742,
+   "heldout_gain.level_cutoff_080": 0.18501381215469617,
+   "decision_trial_replay_gain.level_cutoff_080": 3.9106353591160223,
+   "heldout_gain.oracle_best_of_two": -1.8858425414364641,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.600414364640884,
+   "heldout_gain.skillgate_maxgain": 0.11823204419889508,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.34067679558011,
+   "heldout_gain.skillgate_riskaverse": -0.6729972375690607,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.9771754143646407,
+   "heldout_gain.prior_only_rf": -1.3220303867403316,
+   "decision_trial_replay_gain.prior_only_rf": 3.223480662983426
+  },
+  {
+   "split": 56,
+   "heldout_gain.always_without": -17.39792817679558,
+   "decision_trial_replay_gain.always_without": -17.19278314917127,
+   "heldout_gain.level_cutoff_080": -0.5603591160220993,
+   "decision_trial_replay_gain.level_cutoff_080": 4.143646408839778,
+   "heldout_gain.oracle_best_of_two": -1.8437845303867402,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.5451657458563535,
+   "heldout_gain.skillgate_maxgain": -0.4703038674033149,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.427555248618783,
+   "heldout_gain.skillgate_riskaverse": -1.1360497237569063,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.413501381215469,
+   "heldout_gain.prior_only_rf": -2.2105662983425414,
+   "decision_trial_replay_gain.prior_only_rf": 2.3613259668508286
+  },
+  {
+   "split": 57,
+   "heldout_gain.always_without": -17.77430939226519,
+   "decision_trial_replay_gain.always_without": -16.97627762430939,
+   "heldout_gain.level_cutoff_080": 0.4445441988950276,
+   "decision_trial_replay_gain.level_cutoff_080": 3.844267955801105,
+   "heldout_gain.oracle_best_of_two": -2.3420580110497236,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.248687845303867,
+   "heldout_gain.skillgate_maxgain": 0.5962707182320443,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.156698895027625,
+   "heldout_gain.skillgate_riskaverse": 0.19488950276243092,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.4840469613259666,
+   "heldout_gain.prior_only_rf": -0.14889502762430937,
+   "decision_trial_replay_gain.prior_only_rf": 2.8577348066298343
+  },
+  {
+   "split": 58,
+   "heldout_gain.always_without": -16.82734806629834,
+   "decision_trial_replay_gain.always_without": -17.325448895027623,
+   "heldout_gain.level_cutoff_080": 0.03819060773480663,
+   "decision_trial_replay_gain.level_cutoff_080": 4.186222375690607,
+   "heldout_gain.oracle_best_of_two": -1.6917817679558012,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.538397790055249,
+   "heldout_gain.skillgate_maxgain": 0.015262430939226496,
+   "decision_trial_replay_gain.skillgate_maxgain": 4.457803867403316,
+   "heldout_gain.skillgate_riskaverse": -0.6970303867403315,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.4972030386740327,
+   "heldout_gain.prior_only_rf": -0.9350138121546959,
+   "decision_trial_replay_gain.prior_only_rf": 2.870959944751381
+  },
+  {
+   "split": 59,
+   "heldout_gain.always_without": -17.59164364640884,
+   "decision_trial_replay_gain.always_without": -17.09661602209945,
+   "heldout_gain.level_cutoff_080": 0.2756906077348067,
+   "decision_trial_replay_gain.level_cutoff_080": 3.808494475138122,
+   "heldout_gain.oracle_best_of_two": -2.0348756906077345,
+   "decision_trial_replay_gain.oracle_best_of_two": 6.328832872928176,
+   "heldout_gain.skillgate_maxgain": 0.2526933701657459,
+   "decision_trial_replay_gain.skillgate_maxgain": 3.7160220994475135,
+   "heldout_gain.skillgate_riskaverse": -0.3294889502762432,
+   "decision_trial_replay_gain.skillgate_riskaverse": 3.468611878453039,
+   "heldout_gain.prior_only_rf": -1.1542127071823203,
+   "decision_trial_replay_gain.prior_only_rf": 2.6505524861878453
+  }
+ ],
+ "forest_policies_heldout_gain": {
+  "always_without": {
+   "mean_pp": -17.319902163904235,
+   "ci95_task_bootstrap": [
+    -22.744981542124947,
+    -12.088351653760045
+   ],
+   "mc_se_over_splits": 0.1171635925741093
+  },
+  "level_cutoff_080": {
+   "mean_pp": -0.09853706261510119,
+   "ci95_task_bootstrap": [
+    -0.9738271952768819,
+    0.7835334791758797
+   ],
+   "mc_se_over_splits": 0.051678718572627846
+  },
+  "oracle_best_of_two": {
+   "mean_pp": -1.7547640423572746,
+   "ci95_task_bootstrap": [
+    -3.0995675632870814,
+    -0.4151539502374456
+   ],
+   "mc_se_over_splits": 0.09955337328705795
+  },
+  "skillgate_maxgain": {
+   "mean_pp": -0.13060773480662966,
+   "ci95_task_bootstrap": [
+    -1.035944078060096,
+    0.7904709805747997
+   ],
+   "mc_se_over_splits": 0.058657292127706304
+  },
+  "skillgate_riskaverse": {
+   "mean_pp": -0.894659300184162,
+   "ci95_task_bootstrap": [
+    -1.9814574898903092,
+    0.21532370970507508
+   ],
+   "mc_se_over_splits": 0.08296831010099727
+  },
+  "prior_only_rf": {
+   "mean_pp": -1.429343922651934,
+   "ci95_task_bootstrap": [
+    -2.683941298437222,
+    -0.1709035485401611
+   ],
+   "mc_se_over_splits": 0.10793061295670338
+  }
+ },
+ "interval_definition": "per-cell held-out gain is averaged over the random splits first; whole tasks are then resampled 10,000 times with all their cells; forests are not refit inside the bootstrap",
+ "records_file": "split_records_forest_policies.csv.gz",
+ "model_free_over_2000_splits": {
+  "decision_trial_replay_gain.always_without": {
+   "mean": -17.25348653314917,
+   "sd": 0.4851971460277957,
+   "mc_se_of_mean": 0.01084933801007043,
+   "p2.5": -18.161178349447514,
+   "p97.5": -16.286839606353595,
+   "min": -19.197686464088395,
+   "max": -15.692023480662984,
+   "n": 2000
+  },
+  "decision_trial_replay_gain.level_cutoff_080": {
+   "mean": 3.883094112569061,
+   "sd": 0.2578134544670971,
+   "mc_se_of_mean": 0.0057648840970247585,
+   "p2.5": 3.373665400552487,
+   "p97.5": 4.403706837016574,
+   "min": 3.007769337016575,
+   "max": 4.631871546961326,
+   "n": 2000
+  },
+  "decision_trial_replay_gain.oracle_best_of_two": {
+   "mean": 6.255184236878454,
+   "sd": 0.2803611792352879,
+   "mc_se_of_mean": 0.0062690665502210625,
+   "p2.5": 5.708778487569061,
+   "p97.5": 6.800725138121546,
+   "min": 5.383563535911603,
+   "max": 7.237845303867403,
+   "n": 2000
+  },
+  "heldout_auc.trivial_woA_value": {
+   "mean": 0.6760231409035994,
+   "sd": 0.016554609585404046,
+   "mc_se_of_mean": 0.00037017232373933053,
+   "p2.5": 0.6447644103041593,
+   "p97.5": 0.7087836921132046,
+   "min": 0.6272447051804713,
+   "max": 0.7352049020563298,
+   "n": 2000
+  },
+  "heldout_gain.always_without": {
+   "mean": -17.214135669889504,
+   "sd": 0.8910885647287208,
+   "mc_se_of_mean": 0.01992534604706141,
+   "p2.5": -19.011964779005528,
+   "p97.5": -15.52049723756906,
+   "min": -20.00020718232044,
+   "max": -13.682320441988951,
+   "n": 2000
+  },
+  "heldout_gain.level_cutoff_080": {
+   "mean": 0.018775828729281786,
+   "sd": 0.4195931865661717,
+   "mc_se_of_mean": 0.009382388880577115,
+   "p2.5": -0.8264174723756905,
+   "p97.5": 0.8335272790055246,
+   "min": -1.460013812154696,
+   "max": 1.6863950276243094,
+   "n": 2000
+  },
+  "heldout_gain.oracle_best_of_two": {
+   "mean": -1.6516263812154697,
+   "sd": 0.7093407605696073,
+   "mc_se_of_mean": 0.015861341598450443,
+   "p2.5": -3.0502313535911605,
+   "p97.5": -0.3287448204419892,
+   "min": -3.8687154696132597,
+   "max": 2.0727900552486185,
+   "n": 2000
+  }
+ },
+ "model_free_heldout_gain": {
+  "always_without": {
+   "mean_pp": -17.214135669889504,
+   "ci95_task_bootstrap": [
+    -22.64647621143715,
+    -11.967395817347931
+   ],
+   "mc_se_over_splits": 0.01992534604706141
+  },
+  "level_cutoff_080": {
+   "mean_pp": 0.01877582872928214,
+   "ci95_task_bootstrap": [
+    -0.853282848312875,
+    0.9008623811502577
+   ],
+   "mc_se_over_splits": 0.009382388880577115
+  },
+  "oracle_best_of_two": {
+   "mean_pp": -1.6516263812154701,
+   "ci95_task_bootstrap": [
+    -2.9854783024012725,
+    -0.29088509158589515
+   ],
+   "mc_se_over_splits": 0.015861341598450443
+  }
+ },
+ "same_set_decision_vs_heldout": {
+  "loss_on_decision_trials": {
+   "cells_per_split": 162.9265,
+   "decision_trial_delta_pp": {
+    "estimate": -55.59259405314667,
+    "ci95": [
+     -60.69649885246107,
+     -50.11151385853644
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_delta_pp": {
+    "estimate": -6.870312380122316,
+    "ci95": [
+     -12.851695115071468,
+     -0.6922887773432964
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_share_negative_pct": {
+    "estimate": 24.430034402015632,
+    "ci95": [
+     19.294189212928618,
+     29.175255804909703
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_share_positive_pct": {
+    "estimate": 18.69892252027755,
+    "ci95": [
+     14.670346787091711,
+     23.111396535078367
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   }
+  },
+  "baseline_ge_0.8": {
+   "cells_per_split": 270.927,
+   "decision_trial_delta_pp": {
+    "estimate": -20.753635757971708,
+    "ci95": [
+     -25.981383364624218,
+     -16.417536591368957
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_delta_pp": {
+    "estimate": -0.10034954065117382,
+    "ci95": [
+     -4.851285401780702,
+     4.7041209884497
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_share_negative_pct": {
+    "estimate": 14.246826635957287,
+    "ci95": [
+     11.055072175545966,
+     17.855587444306604
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_share_positive_pct": {
+    "estimate": 15.426849298888632,
+    "ci95": [
+     11.771833040877194,
+     19.853281348853617
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   }
+  },
+  "all_eligible": {
+   "cells_per_split": 1448.0,
+   "decision_trial_delta_pp": {
+    "estimate": 17.25348653314917,
+    "ci95": [
+     11.992860068724976,
+     22.700684840275574
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_delta_pp": {
+    "estimate": 17.2141356698895,
+    "ci95": [
+     11.967395817347931,
+     22.646476211437143
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_share_negative_pct": {
+    "estimate": 8.346098066298342,
+    "ci95": [
+     6.714597963299767,
+     10.03383035928788
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   },
+   "heldout_share_positive_pct": {
+    "estimate": 26.407769337016575,
+    "ci95": [
+     21.760151061736444,
+     31.167825932088554
+    ],
+    "resamples_used": 10000,
+    "tasks": 82
+   }
+  }
+ },
+ "seconds": 1563.3
+}

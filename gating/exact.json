@@ -1,0 +1,55 @@
+{
+ "part": "exact",
+ "n_cells": 1531,
+ "n": 0,
+ "seeds": {
+  "null": 20261112,
+  "split": 20261113,
+  "tasks": 20261114,
+  "bootstrap": 42
+ },
+ "environment": {
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "platform": "macOS-15.8.5-x86_64-i386-64bit"
+ },
+ "inputs_sha256": {
+  "normalized_trials": "a59e586ed0676c19f71bbe8b1470105d4329d54f6a3d5cd35e15f5a630fe7e1f",
+  "paired_cells": "37e5aa4ffee78fe003ec9dcbc21c26ce9b296ed87d83bba166f680e674fe5fb5",
+  "cell_features": "63d687e4af8590122eec0c800a5a6f1ee1f1c43f806fecca849fff820f8ac42c",
+  "task_partition": "41ec94a4214fd2de04ca83f5429027dae3b95ebf43b0fc3a99c0d1259f3a6a31",
+  "method_config": "e7c77a830181094f8ab05858db4b5234034c0fed12d99947e38152c87df72295",
+  "model_code": "938352dcbd9627cb890c83c700df4cfe58c101281d60ffc8ecba369408c87e18"
+ },
+ "thresholds_from_method_config": {
+  "level_cutoff_p0_mid_split": 0.3,
+  "level_cutoff_p0_threshold": 0.8,
+  "max_gain_tau_gain": 0.02,
+  "max_gain_tau_risk": 1.0,
+  "risk_averse_tau_gain": 0.0,
+  "risk_averse_tau_risk": 0.25,
+  "sensitivity_sweep_balanced_tau_risk": 0.25,
+  "sensitivity_sweep_conservative_tau_risk": 0.15,
+  "sensitivity_sweep_gain_priority_tau_risk": 0.5,
+  "static_hygiene_max_ratio": 25.0,
+  "zero_prior_static_tau_gain": 0.04
+ },
+ "expected_cells_under_within_cell_label_permutation": {
+  "negative": {
+   "mean": 367.8666666666667,
+   "sd": 13.895862693622156,
+   "q2.5": 341,
+   "q97.5": 395
+  },
+  "positive": {
+   "mean": 364.9666666666667,
+   "sd": 13.895862693622156,
+   "q2.5": 338,
+   "q97.5": 392
+  },
+  "observed_negative": 206,
+  "observed_positive": 598,
+  "cells_where_negative_is_impossible_under_permutation": 662
+ },
+ "seconds": 0.4
+}

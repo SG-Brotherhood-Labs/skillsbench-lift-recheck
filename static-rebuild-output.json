@@ -1,0 +1,53 @@
+{
+  "placeholder_directories": {
+    "stub_directories": 4,
+    "files": 53,
+    "bytes": 597567,
+    "kib": 583.56,
+    "files_with_literal_marker": 9,
+    "directories_with_marker": 2,
+    "tasks": [
+      "fix-druid-loophole-cve",
+      "fix-erlang-ssh-cve",
+      "flink-query",
+      "powerlifting-coef-calc"
+    ],
+    "task_lifts_pp": {
+      "fix-druid-loophole-cve": 12.12,
+      "fix-erlang-ssh-cve": 6.82,
+      "flink-query": 0.0,
+      "powerlifting-coef-calc": 0.0
+    }
+  },
+  "license_directories": {
+    "directories": 2,
+    "files": 4,
+    "tasks": [
+      "earthquake-phase-association",
+      "seismic-phase-picking"
+    ],
+    "task_lifts_pp": {
+      "earthquake-phase-association": 10.0,
+      "seismic-phase-picking": 17.95
+    }
+  },
+  "openhands": {
+    "audited_trajectories": 190,
+    "with_skill": 184,
+    "with_skill_48_builtin": 155,
+    "no_skill": 6,
+    "no_skill_48_builtin": 4,
+    "builtin_skills": 48,
+    "with_skill_total_skills_min": 49,
+    "with_skill_total_skills_max": 55,
+    "with_skill_task_skills_min": 1,
+    "with_skill_task_skills_max": 7,
+    "with_skill_task_share_pct_min": 2.04,
+    "with_skill_task_share_pct_max": 12.73,
+    "catalog_chars_builtin_only": 15449
+  },
+  "v1_1_paired_configurations": {
+    "total": 21,
+    "openhands": 18
+  }
+}

@@ -5,7 +5,7 @@ Published 2026-12-31 · recheck of arXiv:2611.33943v3
 
 This is a recheck of the data-accounting and descriptive claims of Zhang and Long's SkillsBench skill-lift audit. It starts from the tables the paper releases and recomputes its numbers with independent code (Python standard library only). The headline claims reproduce; one sentence still quotes a count from the pre-v3 snapshot.
 
-**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). We also reran the 100,000-draw task-level permutation null from the raw-built sample: all 83 p-values reproduce exactly (see "Permutation null rerun" below). We also reran the controlled grader checks on the pinned SkillsBench task files: the deterministic outcomes match (see "Controlled grader rerun" below). Still unchecked: the static source-code audit claims and the gating/held-out results.
+**How close — and why.** The result table is an arithmetic consistency check on the paper's own frozen normalized tables. We then rebuilt the same sample from the two raw public exports, without using the normalized tables as input: the same 8,769 trials, 1,531 cells, 83 tasks and per-cell means follow (see "Raw-export rebuild" below). We also reran the 100,000-draw task-level permutation null from the raw-built sample: all 83 p-values reproduce exactly (see "Permutation null rerun" below). We also reran the controlled grader checks on the pinned SkillsBench task files: the deterministic outcomes match (see "Controlled grader rerun" below). The static-audit counts and the gating/held-out analyses also reproduce (see below). The only abstract-level number not re-derived is the analytic 24–30 pp power calculation.
 
 ## Target and claim
 
@@ -111,6 +111,36 @@ the script stops at `AssertionError: Missing numeric cache in E12: None`); and t
 `skillsbench_87_tasks_forensic_audit.csv` the script reads is not in the release. See
 `controlled/README.md` for the input hashes, commands and full comparison.
 
+## Static audit counts
+
+`verify_static.py` recomputes these counts from the authors' released audit tables
+(`static/*.csv`, provenance tables S08 and S14). They are counts over derived audit
+tables, not a fresh extraction from raw trajectory files.
+
+- Placeholder directories: **4 tasks, 53 files, 597,567 bytes = 583.6 KiB**, with **9
+  literal-marker files in 2 directories**. Their task lifts: 12.12, 6.82, 0.0, 0.0 pp.
+- License directories: 2 tasks, 4 files; lifts 10.0 and 17.95 pp.
+- OpenHands: 190 audited trajectories; 184 with skill, 155 of them list **48 built-in
+  skills**; 6 no-skill, 4 of them list 48 built-in skills. With the built-ins, total skills
+  49–55, task-specific skills 1–7, task share 2.04%–12.73%; the built-in-only catalog
+  text is 15,449 characters.
+- **18 of the 21** v1.1 paired configurations use OpenHands.
+
+## Gating and held-out rerun
+
+The remaining `reanalysis/skillgate_checks.py` parts were rerun on the released inputs:
+`base`, `exact`, `seeds 8`, `null 60` and `split 60` (alongside `tasks 100000` earlier).
+Each output matches the released JSON exactly except for the `environment` and `seconds`
+fields. `gating/` holds the rerun outputs.
+
+- Offline replay gains of the three baseline-conditioned policies: **1.72–2.79 pp** (paper 1.7–2.8).
+- After within-cell label permutation (`null`, 60 draws): **3.52–6.11 pp** (paper 3.5–6.1).
+- Held-out: all policy upper bounds below 1 pp (0.78, 0.79, 0.22); baseline-only RF
+  **−1.43 pp** (CI −2.68..−0.17); model-free Best-of-two **−1.65 pp** (−2.99..−0.29).
+- Apparent-loss cells on held-out trials: **−6.87 pp** (CI −12.85..−0.69; paper −6.9,
+  [−12.9, −0.7]).
+- Task-grouped CV AUC on r0>0 (8 seeds): **0.548 vs 0.570** (full vs prior).
+
 ## The one unreproduced sentence
 
 Section 3 says: *"in the second export, 1,029 timeout runs without grader scores are scored as 0 (failure), matching the 385 of 387 scored paired timeouts that scored 0"*.
@@ -125,9 +155,9 @@ On the v3 tables the paper itself releases (`data/normalized_trials.csv`), the i
 
 ## What this does and does not check
 
-**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the 100,000-draw task-level permutation null rerun from the raw-built sample (all 83 p-values and the BH flags); baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence; the controlled grader reruns for protein-expression-analysis and earthquake-plate-calculation, and the mars/exam counts.
+**Checked here:** input SHA-256 hashes; the run-accounting counts of Table 2; the sample rebuilt from the two raw exports; the three-task arithmetic; the 100,000-draw task-level permutation null rerun from the raw-built sample (all 83 p-values and the BH flags); baseline and export comparisons; the timeout counts; the task-lift cross-check; the source of the 385/387 sentence; the controlled grader reruns for protein-expression-analysis and earthquake-plate-calculation, the mars/exam counts, the static-audit counts (placeholder directories, OpenHands built-ins, 18/21 OpenHands configs), and the gating/held-out reruns (base, exact, seeds 8, null 60, split 60).
 
-**Not checked:** the remaining static source-code audit claims (placeholder-file and OpenHands built-in-skill counts); the skill-gating and held-out split results (the 1.7–2.8 pp, 3.5–6.1 pp, −1.43 pp and −1.65 pp claims).
+**Not checked:** the analytic power calculation (about 24 pp; 28–39 pp under FDR) and the qualitative source-code interpretation. The static counts come from the authors' released derived audit tables, not from a fresh extraction of the raw trajectory files.
 
 ## Reproduce
 
@@ -138,11 +168,12 @@ python3 -m pip install -r requirements.txt   # numpy, for verify_permutation.py 
 python3 verify.py
 python3 verify_from_raw.py
 python3 verify_permutation.py
+python3 verify_static.py
 shasum -a 256 -c SHA256SUMS     # macOS
 sha256sum -c SHA256SUMS         # Linux
 ```
 
-`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`. `python3 verify_permutation.py` prints `permutation-rebuild-output.json` and reruns the 100,000-draw permutation null from `raw/` (needs numpy; about 22 s on this machine). The controlled-task rerun uses external SkillsBench task files at commit `f860ecf`; the commands and hashes are in `controlled/README.md`.
+`python3 verify.py` prints `verify-output.json` and asserts every number in the table above except the one flagged sentence, whose mismatch is asserted too. `python3 verify_from_raw.py` prints `raw-rebuild-output.json` and rebuilds the sample from `raw/`. `python3 verify_permutation.py` prints `permutation-rebuild-output.json` and reruns the 100,000-draw permutation null from `raw/` (needs numpy; about 22 s on this machine). `python3 verify_static.py` prints `static-rebuild-output.json` and recomputes the static-audit counts from `static/`. The controlled-task rerun uses external SkillsBench task files at commit `f860ecf`; the commands and hashes are in `controlled/README.md`. The gating reruns are in `gating/` with commands in `gating/README.md`.
 
 ## Inputs and hashes
 
